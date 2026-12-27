@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE BLOOM — Cafe &amp; Patisserie | Jayanagar, Bengaluru</title>
+  <meta name="description" content="THE BLOOM - Cafe & Patisserie on 18th Main Road, Jayanagar, Bengaluru. Rated 4.4★ across 3,102 Google Reviews. Reserve a table or pre-order custom bakes on WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FBF6EE',
+            oat: '#F2E7D8',
+            espresso: '#2B1A13',
+            espressoDark: '#1E110C',
+            terracotta: '#B8593E',
+            olive: '#4B6049',
+            muted: '#6B5A50',
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['DM Sans', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #FBF6EE; color: #2B1A13; font-family: 'DM Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+    .tab-active { background-color: #2B1A13; color: #FBF6EE; border-color: #2B1A13; }
+    .faq-content { max-height: 0; overflow: hidden; transition: max-height 0.28s ease; }
+    .faq-open .faq-content { max-height: 220px; }
+    .faq-open .faq-chevron { transform: rotate(180deg); }
+  </style>
+</head>
+<body class="overflow-x-hidden pb-24 sm:pb-0">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-espresso/10">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <a href="#" class="flex flex-col leading-none">
+        <span class="font-serif text-xl font-bold tracking-wide text-espresso">THE BLOOM</span>
+        <span class="text-[10px] uppercase tracking-[0.2em] text-muted mt-0.5">Cafe &amp; Patisserie · Jayanagar</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="#menu" class="hover:text-espresso transition-colors">Menu</a>
+        <a href="#gallery" class="hover:text-espresso transition-colors">Experience</a>
+        <a href="#visit" class="hover:text-espresso transition-colors">Hours &amp; Map</a>
+        <a href="#faq" class="hover:text-espresso transition-colors">FAQ</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="tel:+917259743546" class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-full border border-espresso/20 text-xs font-semibold text-espresso hover:bg-oat transition-colors">
+          Call Cafe
+        </a>
+        <a href="https://wa.me/917259743546?text=Hi%20THE%20BLOOM%20Jayanagar%2C%20I%27d%20like%20to%20reserve%20a%20table%20or%20enquire%20about%20bakes." target="_blank" rel="noopener" class="inline-flex items-center px-4 py-2 rounded-full bg-terracotta text-cream text-xs font-semibold hover:bg-espresso transition-colors shadow-sm">
+          Reserve
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-5xl mx-auto px-4 pt-7 pb-12 sm:pt-12 sm:pb-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-6 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-oat border border-espresso/10 text-xs font-semibold text-espresso">
+          <span class="text-terracotta">★ 4.4</span>
+          <span>3,102 Google Reviews · Jayanagar</span>
+        </div>
+
+        <h1 class="font-serif text-[38px] sm:text-[54px] leading-[1.03] tracking-tight text-espresso font-semibold">
+          Artisanal Patisserie &amp; Warm Coffee Moments.
+        </h1>
+
+        <p class="text-[15px] sm:text-base leading-relaxed text-muted max-w-lg">
+          A beloved neighbourhood cafe &amp; bakehouse on 18th Main Road, Jayanagar 4th T Block. Drop in for handcrafted desserts, specialty pours, and unhurried evenings open until 11 PM.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+          <a href="https://wa.me/917259743546?text=Hi%20THE%20BLOOM%20Jayanagar%2C%20I%27d%20like%20to%20reserve%20a%20table%20%2F%20place%20a%20cake%20enquiry." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-espresso text-cream text-sm font-semibold hover:bg-terracotta transition-colors shadow-md shadow-espresso/15">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.97.57 3.81 1.56 5.36L2 22l4.8-1.52A9.96 9.96 0 0 0 12.03 22C17.56 22 22 17.52 22 12S17.56 2 12.03 2zm5.82 14.12c-.25.7-1.45 1.34-2.01 1.42-.52.08-1.18.11-1.91-.12-.45-.14-1.02-.33-1.75-.65-3.08-1.33-5.09-4.44-5.24-4.65-.15-.2-1.25-1.66-1.25-3.17s.79-2.25 1.07-2.56c.28-.3.61-.38.82-.38h.59c.19 0 .44-.07.69.53.25.61.87 2.11.95 2.26.08.15.13.33.02.53-.1.2-.15.33-.3.51-.15.18-.32.4-.46.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.16 1.36 2.46 1.51.31.15.49.13.67-.08.18-.2.77-.9.97-1.21.2-.3.41-.25.69-.15.28.1 1.79.84 2.1 1 .31.15.51.23.59.35.08.13.08.74-.17 1.44z"/></svg>
+            <span>Reserve / Order on WhatsApp</span>
+          </a>
+          <a href="tel:+917259743546" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white border border-espresso/20 text-espresso text-sm font-semibold hover:bg-oat transition-colors">
+            <span>Call +91 72597 43546</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 pt-3 border-t border-espresso/10">
+          <div>
+            <p class="font-serif text-2xl font-bold text-espresso">3,102</p>
+            <p class="text-xs text-muted">Google Reviews</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl font-bold text-espresso">11 PM</p>
+            <p class="text-xs text-muted">Open Late Daily</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl font-bold text-espresso">18th Main</p>
+            <p class="text-xs text-muted">Jayanagar 4th T</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="relative rounded-3xl overflow-hidden shadow-xl shadow-espresso/10 border border-espresso/10 bg-oat">
+          <img
+            src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=85"
+            alt="Warm inviting cafe interior at THE BLOOM Cafe & Patisserie"
+            class="w-full h-[300px] sm:h-[430px] object-cover"
+          />
+          <div class="absolute bottom-3 left-3 right-3 bg-cream/95 backdrop-blur-sm rounded-2xl p-3.5 border border-espresso/10 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-semibold text-espresso">448, 18th Main Rd, Jayanagar</p>
+              <p class="text-[11px] text-muted">Tue–Sun 11 AM–11 PM · Mon 12–11 PM</p>
+            </div>
+            <a href="#visit" class="shrink-0 text-xs font-semibold text-terracotta hover:underline">Map →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Menu Highlights -->
+  <section id="menu" class="bg-white border-y border-espresso/10 py-14">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+        <div>
+          <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">Fresh From The Kitchen</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-espresso font-semibold mt-1">Cafe &amp; Patisserie Highlights</h2>
+        </div>
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Menu categories">
+          <button type="button" data-filter="all" class="filter-btn tab-active px-4 py-1.5 rounded-full text-xs font-semibold border border-espresso/15 transition-colors">All</button>
+          <button type="button" data-filter="patisserie" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold border border-espresso/15 text-muted hover:text-espresso transition-colors">Patisserie</button>
+          <button type="button" data-filter="coffee" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold border border-espresso/15 text-muted hover:text-espresso transition-colors">Specialty Coffee</button>
+          <button type="button" data-filter="cafe" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold border border-espresso/15 text-muted hover:text-espresso transition-colors">All-Day Cafe</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article data-cat="patisserie" class="menu-card bg-cream rounded-2xl p-5 border border-espresso/10 flex flex-col justify-between gap-4">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider font-semibold text-terracotta">Patisserie</span>
+            <h3 class="font-serif text-xl font-semibold text-espresso mt-1">Viennoiserie &amp; Croissants</h3>
+            <p class="text-xs leading-relaxed text-muted mt-1.5">Flaky, butter-laminated pastries baked fresh in small batches—perfect with your morning espresso.</p>
+          </div>
+          <a href="https://wa.me/917259743546?text=Hi%20THE%20BLOOM%2C%20I%27d%20like%20to%20check%20today%27s%20fresh%20pastries." target="_blank" rel="noopener" class="text-xs font-semibold text-espresso hover:text-terracotta transition-colors">Check Today's Bakes →</a>
+        </article>
+
+        <article data-cat="patisserie" class="menu-card bg-cream rounded-2xl p-5 border border-espresso/10 flex flex-col justify-between gap-4">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider font-semibold text-terracotta">Patisserie</span>
+            <h3 class="font-serif text-xl font-semibold text-espresso mt-1">Artisanal Cakes &amp; Entremets</h3>
+            <p class="text-xs leading-relaxed text-muted mt-1.5">Celebration cakes, Belgian chocolate tarts, and seasonal patisserie slices crafted for gifting and gatherings.</p>
+          </div>
+          <a href="https://wa.me/917259743546?text=Hi%20THE%20BLOOM%2C%20I%27d%20like%20to%20enquire%20about%20a%20celebration%20cake%20order." target="_blank" rel="noopener" class="text-xs font-semibold text-espresso hover:text-terracotta transition-colors">Pre-Order on WhatsApp →</a>
+        </article>
+
+        <article data-cat="coffee" class="menu-card bg-cream rounded-2xl p-5 border border-espresso/10 flex flex-col justify-between gap-4">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider font-semibold text-olive">Specialty Coffee</span>
+            <h3 class="font-serif text-xl font-semibold text-espresso mt-1">Espresso Bar &amp; Cold Brews</h3>
+            <p class="text-xs leading-relaxed text-muted mt-1.5">Velvety flat whites, spiced cortados, and slow-steeped iced brews poured to order all day.</p>
+          </div>
+          <a href="https://wa.me/917259743546?text=Hi%20THE%20BLOOM%2C%20I%27d%20like%20to%20reserve%20a%20table%20for%20coffee." target="_blank" rel="noopener" class="text-xs font-semibold text-espresso hover:text-terracotta transition-colors">Reserve a Table →</a>
+        </article>
+
+        <article data-cat="coffee" class="menu-card bg-cream rounded-2xl p-5 border border-espresso/10 flex flex-col justify-between gap-4">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider font-semibold text-olive">Specialty Coffee</span>
+            <h3 class="font-serif text-xl font-semibold text-espresso mt-1">Artisanal Teas &amp; Coolers</h3>
+            <p class="text-xs leading-relaxed text-muted mt-1.5">Botanical iced infusions, rich hot chocolate, and refreshing seasonal coolers for warm Bengaluru afternoons.</p>
+          </div>
+          <a href="https://wa.me/917259743546?text=Hi%20THE%20BLOOM%2C%20I%27d%20like%20to%20reserve%20a%20table." target="_blank" rel="noopener" class="text-xs font-semibold text-espresso hover:text-terracotta transition-colors">Reserve a Table →</a>
+        </article>
+
+        <article data-cat="cafe" class="menu-card bg-cream rounded-2xl p-5 border border-espresso/10 flex flex-col justify-between gap-4">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider font-semibold text-muted">All-Day Cafe</span>
+            <h3 class="font-serif text-xl font-semibold text-espresso mt-1">Savoury Plates &amp; Sourdough</h3>
+            <p class="text-xs leading-relaxed text-muted mt-1.5">Toasted sourdough sandwiches, cafe bowls, and warm comfort plates made for slow lunches and catch-ups.</p>
+          </div>
+          <a href="https://wa.me/917259743546?text=Hi%20THE%20BLOOM%2C%20I%27d%20like%20to%20book%20a%20table%20for%20dining." target="_blank" rel="noopener" class="text-xs font-semibold text-espresso hover:text-terracotta transition-colors">Book a Table →</a>
+        </article>
+
+        <article data-cat="cafe" class="menu-card bg-cream rounded-2xl p-5 border border-espresso/10 flex flex-col justify-between gap-4">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider font-semibold text-muted">All-Day Cafe</span>
+            <h3 class="font-serif text-xl font-semibold text-espresso mt-1">Group Tables &amp; Evening Hangouts</h3>
+            <p class="text-xs leading-relaxed text-muted mt-1.5">Planning a birthday coffee, book club, or late-evening dessert run? Ping us on WhatsApp to hold your seats.</p>
+          </div>
+          <a href="https://wa.me/917259743546?text=Hi%20THE%20BLOOM%2C%20I%27d%20like%20to%20reserve%20a%20group%20table." target="_blank" rel="noopener" class="text-xs font-semibold text-espresso hover:text-terracotta transition-colors">Hold a Group Table →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Gallery & Highlights -->
+  <section id="gallery" class="max-w-5xl mx-auto px-4 py-14">
+    <div class="text-center max-w-xl mx-auto mb-8">
+      <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">The Bloom Experience</p>
+      <h2 class="font-serif text-3xl sm:text-4xl text-espresso font-semibold mt-1">Loved Across South Bengaluru</h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+      <div class="rounded-2xl overflow-hidden border border-espresso/10 bg-oat">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85" alt="Freshly baked artisanal pastries" class="w-full h-56 object-cover" />
+      </div>
+      <div class="rounded-2xl overflow-hidden border border-espresso/10 bg-oat">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85" alt="Specialty cafe coffee pours" class="w-full h-56 object-cover" />
+      </div>
+      <div class="rounded-2xl overflow-hidden border border-espresso/10 bg-oat">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85" alt="Artisanal celebration cake" class="w-full h-56 object-cover" />
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="p-5 rounded-2xl bg-white border border-espresso/10">
+        <p class="font-semibold text-sm text-espresso">3,102 Verified Google Reviews</p>
+        <p class="text-xs text-muted mt-1 leading-relaxed">A neighbourhood staple on 18th Main Road with thousands of returning coffee &amp; dessert lovers.</p>
+      </div>
+      <div class="p-5 rounded-2xl bg-white border border-espresso/10">
+        <p class="font-semibold text-sm text-espresso">Open Till 11:00 PM Every Night</p>
+        <p class="text-xs text-muted mt-1 leading-relaxed">Whether it's a midday work session or a post-dinner dessert craving, our doors stay open late.</p>
+      </div>
+      <div class="p-5 rounded-2xl bg-white border border-espresso/10">
+        <p class="font-semibold text-sm text-espresso">Direct WhatsApp Reservations</p>
+        <p class="text-xs text-muted mt-1 leading-relaxed">Skip waiting lines on weekends—reserve tables or enquire about custom cakes directly on WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hours, Location & Map -->
+  <section id="visit" class="bg-espresso text-cream py-14">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+          <div>
+            <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">Find Us in Jayanagar</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold mt-1">Visit THE BLOOM</h2>
+            <p id="cafe-address" class="text-sm text-cream/85 mt-3 leading-relaxed">
+              448, 18th Main Rd, 4th T Block East, Pattabhirama Nagar, Jayanagar, Bengaluru, Karnataka 560041
+            </p>
+            <div class="flex flex-wrap gap-2.5 mt-4">
+              <a href="https://www.google.com/maps/search/?api=1&query=THE+BLOOM+Cafe+Patisserie+18th+Main+Rd+Jayanagar+Bengaluru+560041" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-cream text-espresso text-xs font-semibold hover:bg-oat transition-colors">
+                Get Directions ↗
+              </a>
+              <button type="button" id="copy-addr-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-cream/25 text-cream text-xs font-semibold hover:bg-cream/10 transition-colors">
+                Copy Address
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-espressoDark/70 border border-cream/10 p-5 space-y-2.5 text-xs">
+            <p class="uppercase tracking-[0.15em] text-terracotta font-semibold mb-2">Opening Hours</p>
+            <div class="flex justify-between py-1 border-b border-cream/10"><span>Monday</span><span class="font-medium">12:00 PM – 11:00 PM</span></div>
+            <div class="flex justify-between py-1"><span>Tuesday – Sunday</span><span class="font-medium">11:00 AM – 11:00 PM</span></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 min-h-[300px] rounded-3xl overflow-hidden border border-cream/15 bg-espressoDark">
+          <iframe
+            title="THE BLOOM Cafe & Patisserie Jayanagar Google Map"
+            src="https://maps.google.com/maps?q=THE+BLOOM+Cafe+Patisserie+448+18th+Main+Rd+Jayanagar+Bengaluru+560041&output=embed"
+            class="w-full h-full min-h-[300px] border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion -->
+  <section id="faq" class="max-w-3xl mx-auto px-4 py-14">
+    <div class="text-center mb-8">
+      <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">Good To Know</p>
+      <h2 class="font-serif text-3xl sm:text-4xl text-espresso font-semibold mt-1">Frequently Asked Questions</h2>
+    </div>
+
+    <div class="space-y-3">
+      <div class="faq-item bg-white rounded-2xl border border-espresso/10 px-5">
+        <button type="button" class="faq-toggle w-full py-4 flex items-center justify-between text-left text-sm font-semibold text-espresso">
+          <span>Can I reserve a table for weekends or groups?</span>
+          <span class="faq-chevron text-terracotta transition-transform duration-200">▾</span>
+        </button>
+        <div class="faq-content">
+          <p class="pb-4 text-xs leading-relaxed text-muted">Yes! Message us on WhatsApp at +91 72597 43546 with your group size and preferred time to reserve a table—especially recommended for Friday–Sunday evenings.</p>
+        </div>
+      </div>
+
+      <div class="faq-item bg-white rounded-2xl border border-espresso/10 px-5">
+        <button type="button" class="faq-toggle w-full py-4 flex items-center justify-between text-left text-sm font-semibold text-espresso">
+          <span>Do you accept custom celebration cake enquiries?</span>
+          <span class="faq-chevron text-terracotta transition-transform duration-200">▾</span>
+        </button>
+        <div class="faq-content">
+          <p class="pb-4 text-xs leading-relaxed text-muted">Tap "Reserve / Order on WhatsApp" to check flavour availability, sizes, and pickup slots with our patisserie team.</p>
+        </div>
+      </div>
+
+      <div class="faq-item bg-white rounded-2xl border border-espresso/10 px-5">
+        <button type="button" class="faq-toggle w-full py-4 flex items-center justify-between text-left text-sm font-semibold text-espresso">
+          <span>What are your opening hours?</span>
+          <span class="faq-chevron text-terracotta transition-transform duration-200">▾</span>
+        </button>
+        <div class="faq-content">
+          <p class="pb-4 text-xs leading-relaxed text-muted">We are open Monday from 12:00 PM to 11:00 PM, and Tuesday through Sunday from 11:00 AM to 11:00 PM.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-espresso/10 py-8 text-center text-xs text-muted px-4">
+    <p class="font-serif text-lg text-espresso font-bold tracking-wide">THE BLOOM</p>
+    <p class="mt-1">18th Main Rd, Jayanagar 4th T Block, Bengaluru · +91 72597 43546</p>
+    <p class="mt-2 text-[11px] text-muted/75">4.4★ on Google Maps (3,102 Reviews) · Instagram @thebloom.blr</p>
+  </footer>
+
+  <!-- Sticky Mobile Bottom Action Bar -->
+  <div class="fixed bottom-0 inset-x-0 z-50 sm:hidden bg-cream/95 backdrop-blur-md border-t border-espresso/15 px-3 py-2.5 flex gap-2.5 shadow-lg">
+    <a href="tel:+917259743546" class="flex-1 inline-flex items-center justify-center gap-1.5 py-3 rounded-xl border border-espresso/20 bg-white text-espresso text-xs font-semibold">
+      Call Cafe
+    </a>
+    <a href="https://wa.me/917259743546?text=Hi%20THE%20BLOOM%20Jayanagar%2C%20I%27d%20like%20to%20reserve%20a%20table%20%2F%20order." target="_blank" rel="noopener" class="flex-[1.35] inline-flex items-center justify-center gap-1.5 py-3 rounded-xl bg-espresso text-cream text-xs font-semibold shadow-sm">
+      WhatsApp Order / Table
+    </a>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-espressoDark text-cream text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    Address copied to clipboard
+  </div>
+
+  <script>
+    // Category filter tabs
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.menu-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('tab-active'));
+        btn.classList.add('tab-active');
+        const cat = btn.getAttribute('data-filter');
+        cards.forEach(c => {
+          c.style.display = (cat === 'all' || c.getAttribute('data-cat') === cat) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const wasOpen = item.classList.contains('faq-open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('faq-open'));
+        if (!wasOpen) item.classList.add('faq-open');
+      });
+    });
+
+    // Copy address with toast
+    const copyBtn = document.getElementById('copy-addr-btn');
+    const toast = document.getElementById('toast');
+    copyBtn.addEventListener('click', async () => {
+      const addr = document.getElementById('cafe-address').textContent.trim();
+      try { await navigator.clipboard.writeText(addr); } catch (e) {}
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2200);
+    });
+  </script>
+</body>
+</html>
