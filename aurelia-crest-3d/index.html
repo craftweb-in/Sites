@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AURELIA CREST — Koregaon Park Annex, Pune | Bespoke Sky Residences</title>
+  <meta name="description" content="Aurelia Crest — Twelve architectural sky residences in Koregaon Park Annex, Pune. Interactive 3D twilight pavilion walkthrough, tower floor picker, and private viewing." />
+  <meta name="theme-color" content="#07090d" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307090d'/%3E%3Cpath d='M6 25 L16 6 L26 25' stroke='%23f0e9df' stroke-width='2' fill='none'/%3E%3Cpath d='M10 19 H22' stroke='%23d4a853' stroke-width='2'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Syne:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.168.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+</head>
+<body class="is-loading">
+
+  <!-- 1. REAL PROGRESS PRELOADER (0% -> 100%) -->
+  <div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Loading Aurelia Crest 3D Experience">
+    <div class="preloader-inner">
+      <div class="brand-emblem" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="56" height="56" fill="none">
+          <rect x="6" y="6" width="52" height="52" stroke="#d4a853" stroke-width="1" opacity="0.45" />
+          <path d="M16 46 L32 14 L48 46" stroke="#f0e9df" stroke-width="1.4" />
+          <path d="M22 36 H42" stroke="#d4a853" stroke-width="1.4" />
+          <path d="M12 52 H52" stroke="#d4a853" stroke-width="1" opacity="0.7" />
+        </svg>
+      </div>
+      <div class="preloader-brand">AURELIA CREST</div>
+      <div class="preloader-sub">KOREGAON PARK ANNEX · PUNE</div>
+      <div class="preloader-counter-row">
+        <span id="preloader-stage" class="preloader-stage">INITIALIZING SCENE</span>
+        <span id="preloader-percent" class="preloader-percent tabular">000%</span>
+      </div>
+      <div class="preloader-bar-track">
+        <div id="preloader-bar" class="preloader-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIXED 3D WEBGL STAGE + GRACEFUL FALLBACK -->
+  <div id="webgl-stage" class="webgl-stage" aria-hidden="true">
+    <canvas id="webgl-canvas"></canvas>
+    <div id="webgl-fallback" class="webgl-fallback" hidden>
+      <div class="fallback-sky"></div>
+      <svg class="fallback-pavilion" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="warmGlow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f2b95e" stop-opacity="0.75" />
+            <stop offset="100%" stop-color="#d4a853" stop-opacity="0.12" />
+          </linearGradient>
+          <linearGradient id="poolRef" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d4a853" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#07090d" stop-opacity="0.95" />
+          </linearGradient>
+        </defs>
+        <rect x="190" y="210" width="820" height="22" fill="#232a36" />
+        <rect x="230" y="232" width="740" height="218" fill="url(#warmGlow)" />
+        <rect x="160" y="450" width="880" height="18" fill="#1b212c" />
+        <g stroke="#0c0f15" stroke-width="5">
+          <line x1="360" y1="232" x2="360" y2="450" />
+          <line x1="520" y1="232" x2="520" y2="450" />
+          <line x1="680" y1="232" x2="680" y2="450" />
+          <line x1="840" y1="232" x2="840" y2="450" />
+        </g>
+        <rect x="120" y="468" width="960" height="232" fill="url(#poolRef)" />
+      </svg>
+    </div>
+    <div class="stage-vignette"></div>
+  </div>
+
+  <!-- FLOATING EDITORIAL NAV -->
+  <header class="site-header" id="site-header">
+    <a href="#hero" class="header-logo" aria-label="Aurelia Crest Home">
+      <svg viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true">
+        <path d="M6 25 L16 6 L26 25" stroke="#f0e9df" stroke-width="1.5" />
+        <path d="M10 19 H22" stroke="#d4a853" stroke-width="1.5" />
+      </svg>
+      <span>AURELIA CREST</span>
+    </a>
+    <nav class="header-nav" aria-label="Primary Navigation">
+      <a href="#walkthrough" class="nav-link">Walkthrough</a>
+      <a href="#residences" class="nav-link">Residences</a>
+      <a href="#timeline" class="nav-link">Craft &amp; Timeline</a>
+    </nav>
+    <button type="button" class="btn-outline header-cta" data-open-drawer="Private Viewing">
+      Private Viewing
+    </button>
+  </header>
+
+  <main>
+    <!-- 2. FULL-BLEED CINEMATIC HERO (100dvh) -->
+    <section id="hero" class="hero-section">
+      <div class="hero-content">
+        <p class="hero-eyebrow">KOREGAON PARK ANNEX · PUNE · LIMITED EDITION SKY RESIDENCES</p>
+        <h1 class="hero-title" aria-label="AURELIA CREST">
+          <span class="hero-line">AURELIA</span><span class="hero-space" aria-hidden="true">&nbsp;</span><span class="hero-line">CREST</span>
+        </h1>
+        <p class="hero-lead">
+          Twelve cantilevered glass-and-travertine residences poised above Pune&rsquo;s quietest canopy.
+        </p>
+      </div>
+
+      <div class="hero-footer-bar">
+        <div class="hero-meta">
+          <span class="meta-pill">12 BESPOKE LEVELS</span>
+          <span class="meta-divider" aria-hidden="true">/</span>
+          <span class="meta-pill tabular">4,250 &ndash; 8,400 SQ.FT</span>
+        </div>
+        <a href="#walkthrough" class="scroll-cue" aria-label="Scroll to 3D Architectural Walkthrough">
+          <span class="scroll-cue-label">SCROLL TO WALK THROUGH</span>
+          <span class="scroll-cue-line" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. SCROLL-DRIVEN 3D ARCHITECTURAL WALKTHROUGH -->
+    <section id="walkthrough" class="walkthrough-section" aria-label="Interactive 3D Architectural Walkthrough">
+      <div class="walkthrough-sticky">
+        <!-- Chapter Caption Cards -->
+        <div class="chapter-stack">
+          <article class="chapter-card is-active" data-chapter="0">
+            <div class="chapter-kicker tabular">CHAPTER 01 &mdash; THE ARRIVAL</div>
+            <h2 class="chapter-title">Cantilevered Twilight Threshold</h2>
+            <p class="chapter-desc">
+              Board-formed concrete planes float above a black-basalt reflection pool, welcoming residents through a warm bronze portal.
+            </p>
+          </article>
+
+          <article class="chapter-card" data-chapter="1">
+            <div class="chapter-kicker tabular">CHAPTER 02 &mdash; THE GREAT ROOM</div>
+            <h2 class="chapter-title">Double-Height Architectural Sanctuary</h2>
+            <p class="chapter-desc">
+              Twenty-two feet of clear volume anchored by an Italian travertine monolith hearth, linear ceiling coves, and a floating smoked-oak staircase.
+            </p>
+          </article>
+
+          <article class="chapter-card" data-chapter="2">
+            <div class="chapter-kicker tabular">CHAPTER 03 &mdash; THE STUDY</div>
+            <h2 class="chapter-title">Mezzanine Atelier Overlooking the Void</h2>
+            <p class="chapter-desc">
+              A private timber-and-bronze library suspended above the lounge &mdash; complete with a live digital architectural console on the desk.
+            </p>
+          </article>
+
+          <article class="chapter-card" data-chapter="3">
+            <div class="chapter-kicker tabular">CHAPTER 04 &mdash; WIREFRAME BLUEPRINT</div>
+            <h2 class="chapter-title">Structural Engineering Precision</h2>
+            <p class="chapter-desc">
+              Post-tensioned cantilevers, seismic-grade shear cores, and thermally broken low-E curtain walls revealed in isometric blueprint form.
+            </p>
+          </article>
+        </div>
+
+        <!-- Blueprint HUD indicator (fades in during Ch 04) -->
+        <div id="blueprint-hud" class="blueprint-hud" aria-hidden="true">
+          <span class="hud-dot"></span>
+          <span class="tabular">STRUCTURAL WIREFRAME · ISO 1:100 · POST-TENSIONED CANTILEVER</span>
+        </div>
+
+        <!-- Discreet Chapter Progress Rail -->
+        <aside class="chapter-rail" aria-label="Walkthrough Chapters">
+          <button type="button" class="rail-dot is-active" data-jump="0.16" aria-label="Jump to Chapter 01: The Arrival">
+            <span class="tabular">01</span>
+          </button>
+          <button type="button" class="rail-dot" data-jump="0.44" aria-label="Jump to Chapter 02: The Great Room">
+            <span class="tabular">02</span>
+          </button>
+          <button type="button" class="rail-dot" data-jump="0.69" aria-label="Jump to Chapter 03: The Study">
+            <span class="tabular">03</span>
+          </button>
+          <button type="button" class="rail-dot" data-jump="0.95" aria-label="Jump to Chapter 04: Wireframe Blueprint">
+            <span class="tabular">04</span>
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE TOWER FLOOR PICKER + CONSTRUCTION COUNTER -->
+    <section id="residences" class="editorial-section residences-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">THE VERTICAL PAVILION</p>
+            <h2 class="section-title">Interactive Tower Floor Picker</h2>
+          </div>
+          <p class="section-sub">
+            Select any of the twelve private levels to inspect floor plate geometry, orientation, and real-time availability.
+          </p>
+        </div>
+
+        <div class="tower-grid">
+          <!-- Stacked Tower Elevation (12 Selectable Strips) -->
+          <div class="tower-elevation-wrap">
+            <div class="tower-crown" aria-hidden="true">
+              <span>CROWN CANTILEVER · +54.0M</span>
+              <span class="tabular">12 LEVELS</span>
+            </div>
+            <div id="tower-levels" class="tower-levels" role="listbox" aria-label="Select Residence Level">
+              <!-- Populated by app.js for crisp data-driven interactivity -->
+            </div>
+            <div class="tower-plinth" aria-hidden="true">
+              <span>ARRIVAL PAVILION &amp; REFLECTION POOL · +0.0M</span>
+            </div>
+          </div>
+
+          <!-- Live Residence Specification Panel -->
+          <div class="residence-panel" id="residence-panel" aria-live="polite">
+            <div class="panel-top">
+              <span id="panel-level-tag" class="panel-level-tag tabular">LEVEL 08</span>
+              <span id="panel-status" class="status-badge status-available">Available</span>
+            </div>
+
+            <h3 id="panel-title" class="panel-title">Sky Duplex</h3>
+            <p id="panel-summary" class="panel-summary tabular">
+              Level 08 · Sky Duplex · 4,250 sq.ft · East Park View · Available
+            </p>
+
+            <div class="spec-grid">
+              <div class="spec-item">
+                <span class="spec-label">CARPET + DECK AREA</span>
+                <strong id="panel-area" class="spec-value tabular">4,250 sq.ft</strong>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">CONFIGURATION</span>
+                <strong id="panel-config" class="spec-value">4 BHK + Study</strong>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">ORIENTATION</span>
+                <strong id="panel-view" class="spec-value">East Park View</strong>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">CLEAR CEILING</span>
+                <strong id="panel-ceiling" class="spec-value tabular">13.5 ft</strong>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">PRIVATE SKY DECK</span>
+                <strong id="panel-deck" class="spec-value tabular">680 sq.ft</strong>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">INDICATIVE GUIDE</span>
+                <strong id="panel-price" class="spec-value tabular">₹14.8 Cr*</strong>
+              </div>
+            </div>
+
+            <div class="panel-highlights">
+              <div class="panel-highlights-label">ARCHITECTURAL HIGHLIGHTS</div>
+              <ul id="panel-features" class="feature-list">
+                <li>Private biometric elevator foyer</li>
+                <li>Cantilevered east-facing landscaped terrace</li>
+                <li>Double-glazed acoustic low-E facade</li>
+              </ul>
+            </div>
+
+            <div class="panel-actions">
+              <button type="button" id="panel-request-btn" class="btn-gold">
+                Request Floor Plan &amp; Dossier
+              </button>
+              <a id="panel-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+                WhatsApp Concierge
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONSTRUCTION TIMELINE COUNTER + CURATED MATERIAL SWATCHES -->
+    <section id="timeline" class="editorial-section timeline-section">
+      <div class="container">
+        <div class="timeline-card">
+          <div class="timeline-head">
+            <div>
+              <p class="section-eyebrow">ENGINEERING CADENCE</p>
+              <h2 class="section-title">Precision Build Timeline</h2>
+            </div>
+            <div class="day-counter-box">
+              <span class="day-counter-label">PROJECT SCHEDULE</span>
+              <div class="day-counter-value tabular">
+                <span class="day-prefix">Day</span>
+                <span id="build-day-number">001</span>
+                <span class="day-total">/ 640</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="milestone-track">
+            <div id="milestone-progress" class="milestone-progress-fill"></div>
+          </div>
+
+          <div class="milestone-grid" id="milestone-grid">
+            <div class="milestone-item is-reached" data-threshold="1">
+              <span class="milestone-tick tabular">01</span>
+              <h3 class="milestone-name">Foundation</h3>
+              <p class="milestone-days tabular">Day 001 &ndash; 140</p>
+              <p class="milestone-note">Deep basalt anchoring &amp; triple-level seismic raft.</p>
+            </div>
+            <div class="milestone-item" data-threshold="180">
+              <span class="milestone-tick tabular">02</span>
+              <h3 class="milestone-name">Structure</h3>
+              <p class="milestone-days tabular">Day 141 &ndash; 360</p>
+              <p class="milestone-note">Post-tensioned cantilevers &amp; double-height shear core.</p>
+            </div>
+            <div class="milestone-item" data-threshold="380">
+              <span class="milestone-tick tabular">03</span>
+              <h3 class="milestone-name">Facade</h3>
+              <p class="milestone-days tabular">Day 361 &ndash; 520</p>
+              <p class="milestone-note">Unitized low-E glazing, travertine cladding &amp; bronze fins.</p>
+            </div>
+            <div class="milestone-item" data-threshold="560">
+              <span class="milestone-tick tabular">04</span>
+              <h3 class="milestone-name">Handover</h3>
+              <p class="milestone-days tabular">Day 521 &ndash; 640</p>
+              <p class="milestone-note">Bespoke joinery commissioning &amp; private key handover.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CURATED MATERIAL SWATCHES -->
+        <div class="materials-block">
+          <div class="materials-header">
+            <div>
+              <p class="section-eyebrow">TACTILE PALETTE</p>
+              <h2 class="section-title">Curated Architectural Materials</h2>
+            </div>
+            <p id="material-active-note" class="material-active-note">
+              Italian Travertine — Honed Tivoli vein-cut stone slabs used across the double-height hearth and lobby walls.
+            </p>
+          </div>
+
+          <div class="swatch-grid" role="group" aria-label="Architectural Material Swatches">
+            <button type="button" class="swatch-card is-selected" data-material="travertine">
+              <span class="swatch-visual swatch-travertine" aria-hidden="true"></span>
+              <span class="swatch-meta">
+                <strong class="swatch-name">Italian Travertine</strong>
+                <span class="swatch-origin">Tivoli, Italy · Vein-Cut Honed</span>
+              </span>
+            </button>
+
+            <button type="button" class="swatch-card" data-material="oak">
+              <span class="swatch-visual swatch-oak" aria-hidden="true"></span>
+              <span class="swatch-meta">
+                <strong class="swatch-name">Smoked Oak</strong>
+                <span class="swatch-origin">Slavonia · Wire-Brushed Matte</span>
+              </span>
+            </button>
+
+            <button type="button" class="swatch-card" data-material="glass">
+              <span class="swatch-visual swatch-glass" aria-hidden="true"></span>
+              <span class="swatch-meta">
+                <strong class="swatch-name">Low-E Glass</strong>
+                <span class="swatch-origin">Double-Glazed · SHGC 0.24</span>
+              </span>
+            </button>
+
+            <button type="button" class="swatch-card" data-material="bronze">
+              <span class="swatch-visual swatch-bronze" aria-hidden="true"></span>
+              <span class="swatch-meta">
+                <strong class="swatch-name">Brushed Bronze</strong>
+                <span class="swatch-origin">Architectural PVD · Champagne</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INDIAN HIGH-TICKET CONVERSION FOOTER -->
+    <footer id="inquire" class="conversion-footer">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-copy">
+            <p class="section-eyebrow">PRIVATE PREVIEW · BY APPOINTMENT ONLY</p>
+            <h2 class="cta-title">Book Private Site Visit / Request Project Dossier</h2>
+            <p class="cta-desc">
+              Experience the twilight pavilion lounge in Koregaon Park Annex, Pune, or receive the complete architectural brochure, RERA documentation template, and private payment schedule directly on WhatsApp.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <button type="button" class="btn-gold btn-lg" data-open-drawer="Private Site Visit">
+              Book Private Site Visit
+            </button>
+            <a
+              href="https://wa.me/919000000000?text=Hello%20Aurelia%20Crest%20Concierge%2C%20I%20would%20like%20to%20book%20a%20private%20site%20visit%20and%20request%20the%20project%20dossier%20for%20Koregaon%20Park%20Annex%2C%20Pune."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline btn-lg"
+            >
+              WhatsApp Concierge
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-brand-row">
+            <span class="footer-wordmark">AURELIA CREST</span>
+            <span class="footer-loc">Koregaon Park Annex · Pune 411036 · Maharashtra, India</span>
+          </div>
+          <p class="rera-disclaimer">
+            Demo Concept by CraftWeb Studio — Custom-built for Real Estate &amp; Construction Brands. RERA registration number, carpet-area disclosures, and statutory project specifications are populated per live developer engagement. Visualisations are procedural architectural concepts.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- INTERACTIVE INQUIRY / DOSSIER DRAWER -->
+  <div id="inquiry-drawer" class="drawer-backdrop" hidden aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-header">
+        <div>
+          <p class="section-eyebrow">PRIVATE CONCIERGE</p>
+          <h2 id="drawer-title" class="drawer-title">Request Dossier &amp; Site Visit</h2>
+        </div>
+        <button type="button" id="drawer-close" class="drawer-close" aria-label="Close inquiry drawer">&times;</button>
+      </div>
+
+      <form id="inquiry-form" class="drawer-form">
+        <label class="field">
+          <span>Full Name</span>
+          <input type="text" id="inq-name" name="name" placeholder="e.g. Rohan Deshmukh" required />
+        </label>
+
+        <label class="field">
+          <span>WhatsApp / Mobile Number</span>
+          <input type="tel" id="inq-phone" name="phone" placeholder="+91 98XXX XXXXX" required />
+        </label>
+
+        <label class="field">
+          <span>Preferred Residence / Level</span>
+          <select id="inq-level" name="level"></select>
+        </label>
+
+        <label class="field">
+          <span>Preferred Visit Window</span>
+          <select id="inq-window" name="window">
+            <option value="Twilight Viewing (5:30 PM – 7:30 PM)">Twilight Viewing (5:30 PM – 7:30 PM)</option>
+            <option value="Morning Preview (10:30 AM – 12:30 PM)">Morning Preview (10:30 AM – 12:30 PM)</option>
+            <option value="Digital Dossier Only (WhatsApp)">Digital Dossier Only (WhatsApp)</option>
+          </select>
+        </label>
+
+        <button type="submit" class="btn-gold btn-full">Generate Instant WhatsApp Concierge Request</button>
+      </form>
+
+      <div id="inquiry-confirm" class="drawer-confirm" hidden>
+        <div class="confirm-badge">CONCIERGE REQUEST READY</div>
+        <p id="confirm-text" class="confirm-text"></p>
+        <a id="confirm-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold btn-full">
+          Continue on WhatsApp
+        </a>
+        <button type="button" id="confirm-reset" class="btn-ghost btn-full">Modify Request</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
