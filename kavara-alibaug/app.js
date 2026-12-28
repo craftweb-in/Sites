@@ -1,12 +1,10 @@
 (() => {
   "use strict";
 
-  const FRAME_COUNT = 75;
-  const PRELOAD_INITIAL = 16;
-  const MAX_METERS = 24.0;
   const WHATSAPP_NUMBER = "919820041890";
+  const TOTAL_FRAMES = 65;
+  const CRITICAL_FRAMES = 20;
 
-  // Single source of truth for all 7 cantilevered floor residences
   const RESIDENCES = [
     {
       level: "07",
@@ -108,316 +106,323 @@
     }
   ];
 
-  const BEAT_KICKERS = [
-    "01 / ARRIVAL",
-    "02 / THRESHOLD",
-    "03 / PAVILION",
-    "04 / HORIZON"
+  const CHAPTERS = [
+    { num: "01", label: "Arrival", caption: "Across still basalt water at dusk.", start: 0.0, target: 0.16 },
+    { num: "02", label: "Threshold", caption: "Frameless glass opens to the ridge.", start: 0.28, target: 0.36 },
+    { num: "03", label: "Pavilion", caption: "Deccan basalt, Burma teak, warm hearth.", start: 0.56, target: 0.64 },
+    { num: "04", label: "Horizon", caption: "Unbroken Arabian Sea at twilight.", start: 0.80, target: 0.92 }
   ];
 
-  const framePath = (idx) =>
-    "assets/frames/frame_" + String(idx + 1).padStart(4, "0") + ".webp";
-
-  // ===========================
-  // 1. REAL PRELOADER + FRAME BUFFER
-  // ===========================
+  // =========================================================
+  // 1. PRELOADER + HIGH-RES FRAME DECODER (createImageBitmap)
+  // =========================================================
   const preloader = document.getElementById("preloader");
   const preloaderBar = document.getElementById("preloader-bar");
   const preloaderPct = document.getElementById("preloader-pct");
-  const frames = new Array(FRAME_COUNT).fill(null);
 
-  let loadedInitial = 0;
-  const totalInitial = PRELOAD_INITIAL + 1; // +1 for hero image
+  const canvas = document.getElementById("walk-canvas");
+  const ctx = canvas.getContext("2d", { alpha: false });
+
+  const isPortraitMobile = () =>
+    window.matchMedia("(orientation: portrait)").matches || window.innerWidth < 768;
+
+  const activeSet = isPortraitMobile() ? "frames-mobile" : "frames-desktop";
+  const frames = new Array(TOTAL_FRAMES).fill(null);
+  let criticalLoaded = 0;
   let preloaderDismissed = false;
 
-  function updatePreloaderUI(ratio) {
-    const pct = Math.min(100, Math.round(ratio * 100));
-    if (preloaderBar) preloaderBar.style.width = pct + "%";
-    if (preloaderPct) preloaderPct.textContent = pct + "%";
+  function pad4(n) {
+    return String(n).padStart(4, "0");
   }
 
-  function finishPreloader() {
+  function frameUrl(index) {
+    return "./assets/" + activeSet + "/frame_" + pad4(index + 1) + ".webp";
+  }
+
+  async function decodeFrame(index) {
+    const url = frameUrl(index);
+    try {
+      if (typeof createImageBitmap === "function") {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const blob = await res.blob();
+        const bmp = await createImageBitmap(blob);
+        frames[index] = bmp;
+        return bmp;
+      }
+    } catch (_) {
+      // Fallback to HTMLImageElement below
+    }
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => {
+        frames[index] = img;
+        resolve(img);
+      };
+      img.onerror = () => resolve(null);
+      img.src = url;
+    });
+  }
+
+  function updatePreloaderUI() {
+    const pct = Math.min(100, Math.round((criticalLoaded / CRITICAL_FRAMES) * 100));
+    preloaderBar.style.width = pct + "%";
+    preloaderPct.textContent = pct + "%";
+    if (pct >= 100) dismissPreloader();
+  }
+
+  function dismissPreloader() {
     if (preloaderDismissed) return;
     preloaderDismissed = true;
-    updatePreloaderUI(1);
-    setTimeout(() => {
-      document.body.classList.remove("is-loading");
-      if (preloader) preloader.classList.add("is-done");
-      drawWalkthroughFrame(currentFrameFloat);
-    }, 240);
-    // Lazily buffer remaining frames in background for Indian 4G/5G speed
-    lazyBufferRemainingFrames();
-  }
-
-  function markInitialLoaded() {
-    loadedInitial += 1;
-    updatePreloaderUI(loadedInitial / totalInitial);
-    if (loadedInitial >= totalInitial) {
-      finishPreloader();
-    }
-  }
-
-  function loadFrame(index, onDone) {
-    if (frames[index]) {
-      if (onDone) onDone();
-      return;
-    }
-    const img = new Image();
-    img.decoding = "async";
-    img.onload = () => {
-      frames[index] = img;
-      if (index === 0) drawWalkthroughFrame(currentFrameFloat);
-      if (onDone) onDone();
-    };
-    img.onerror = () => {
-      if (onDone) onDone();
-    };
-    img.src = framePath(index);
-  }
-
-  function lazyBufferRemainingFrames() {
-    // Load every 2nd frame first for instant scrub coverage, then fill in-between
-    const queue = [];
-    for (let i = PRELOAD_INITIAL; i < FRAME_COUNT; i += 2) queue.push(i);
-    for (let i = PRELOAD_INITIAL + 1; i < FRAME_COUNT; i += 2) queue.push(i);
-
-    let cursor = 0;
-    const CONCURRENCY = 4;
-    function pump() {
-      while (cursor < queue.length && active < CONCURRENCY) {
-        const idx = queue[cursor++];
-        active += 1;
-        loadFrame(idx, () => {
-          active -= 1;
-          pump();
-        });
-      }
-    }
-    let active = 0;
-    pump();
-  }
-
-  // Track hero image
-  const heroImg = document.getElementById("hero-img");
-  if (heroImg && heroImg.complete && heroImg.naturalWidth > 0) {
-    markInitialLoaded();
-  } else if (heroImg) {
-    heroImg.addEventListener("load", markInitialLoaded, { once: true });
-    heroImg.addEventListener("error", markInitialLoaded, { once: true });
-  } else {
-    markInitialLoaded();
-  }
-
-  // Preload initial walkthrough buffer
-  for (let i = 0; i < PRELOAD_INITIAL; i++) {
-    loadFrame(i, markInitialLoaded);
-  }
-
-  // Safe fallback so preloader can never stall
-  setTimeout(finishPreloader, 3600);
-
-  // ===========================
-  // 2. LENIS SMOOTH SCROLL
-  // ===========================
-  let lenis = null;
-  if (typeof window.Lenis === "function") {
-    lenis = new window.Lenis({
-      duration: 1.15,
-      smoothWheel: true,
-      touchMultiplier: 1.4
+    preloaderBar.style.width = "100%";
+    preloaderPct.textContent = "100%";
+    drawFrame(0, true);
+    requestAnimationFrame(() => {
+      preloader.classList.add("is-done");
     });
   }
 
-  function smoothScrollToTarget(target) {
-    if (lenis) {
-      lenis.scrollTo(target, { duration: 1.1 });
-    } else if (typeof target === "number") {
-      window.scrollTo({ top: target, behavior: "smooth" });
-    } else if (target instanceof Element) {
-      target.scrollIntoView({ behavior: "smooth" });
-    }
-  }
+  async function loadAllFrames() {
+    // Safety fallback so preloader never stalls
+    const fallbackTimer = setTimeout(dismissPreloader, 4500);
 
-  // Anchor smooth scroll
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", (e) => {
-      const id = anchor.getAttribute("href");
-      if (!id || id === "#") return;
-      const el = document.querySelector(id);
-      if (el) {
-        e.preventDefault();
-        smoothScrollToTarget(el);
+    // Phase 1: load and pre-decode first 20 critical frames immediately
+    const criticalPromises = [];
+    for (let i = 0; i < CRITICAL_FRAMES; i++) {
+      criticalPromises.push(
+        decodeFrame(i).then(() => {
+          criticalLoaded++;
+          if (i === 0) drawFrame(0, true);
+          updatePreloaderUI();
+        })
+      );
+    }
+    await Promise.all(criticalPromises);
+    clearTimeout(fallbackTimer);
+    dismissPreloader();
+
+    // Phase 2: progressively stream remaining frames with bounded concurrency (4)
+    let nextIdx = CRITICAL_FRAMES;
+    const workers = Array.from({ length: 4 }, async () => {
+      while (nextIdx < TOTAL_FRAMES) {
+        const idx = nextIdx++;
+        await decodeFrame(idx);
       }
     });
-  });
+    await Promise.all(workers);
+  }
 
-  // ===========================
-  // 3. WALKTHROUGH CANVAS + METRE HUD
-  // ===========================
-  const walkSection = document.getElementById("walkthrough");
-  const canvas = document.getElementById("walkthrough-canvas");
-  const ctx = canvas ? canvas.getContext("2d", { alpha: false }) : null;
-  const distEl = document.getElementById("walk-distance");
-  const kickerEl = document.getElementById("walk-chapter-kicker");
-  const progressFill = document.getElementById("walk-progress-fill");
-  const captions = Array.from(document.querySelectorAll(".walk-caption"));
-  const chapterBtns = Array.from(document.querySelectorAll(".chapter-bar__btn"));
-
-  let canvasW = 0;
-  let canvasH = 0;
-  let targetProgress = 0;
-  let smoothProgress = 0;
-  let currentFrameFloat = 0;
-  let lastDrawnFrame = -1;
+  // =========================================================
+  // 2. CANVAS BACKING RESOLUTION & CRISP COVER DRAW
+  // =========================================================
+  let lastDrawnIdx = -1;
 
   function resizeCanvas() {
-    if (!canvas || !ctx) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.getBoundingClientRect();
-    canvasW = Math.max(1, Math.round(rect.width * dpr));
-    canvasH = Math.max(1, Math.round(rect.height * dpr));
-    if (canvas.width !== canvasW || canvas.height !== canvasH) {
-      canvas.width = canvasW;
-      canvas.height = canvasH;
-      lastDrawnFrame = -1;
-      drawWalkthroughFrame(currentFrameFloat);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, Math.round(rect.width * dpr));
+    const h = Math.max(1, Math.round(rect.height * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
     }
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    drawFrame(Math.max(0, lastDrawnIdx), true);
   }
 
-  function findNearestLoadedFrame(idx) {
+  function findNearestLoaded(idx) {
     if (frames[idx]) return frames[idx];
-    for (let offset = 1; offset < FRAME_COUNT; offset++) {
+    for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
       if (idx - offset >= 0 && frames[idx - offset]) return frames[idx - offset];
-      if (idx + offset < FRAME_COUNT && frames[idx + offset]) return frames[idx + offset];
+      if (idx + offset < TOTAL_FRAMES && frames[idx + offset]) return frames[idx + offset];
     }
-    return heroImg && heroImg.naturalWidth > 0 ? heroImg : null;
+    return null;
   }
 
-  function drawWalkthroughFrame(frameFloat) {
-    if (!ctx || !canvasW || !canvasH) return;
-    const idx = Math.max(0, Math.min(FRAME_COUNT - 1, Math.round(frameFloat)));
-    if (idx === lastDrawnFrame && frames[idx]) return;
-    const img = findNearestLoadedFrame(idx);
-    if (!img || !img.naturalWidth) return;
+  function drawFrame(index, force = false) {
+    const clamped = Math.max(0, Math.min(TOTAL_FRAMES - 1, index));
+    if (!force && clamped === lastDrawnIdx) return;
+    const source = findNearestLoaded(clamped);
+    if (!source) return;
 
-    // Cover-fit drawing
-    const imgRatio = img.naturalWidth / img.naturalHeight;
-    const canRatio = canvasW / canvasH;
-    let drawW, drawH, dx, dy;
-    if (canRatio > imgRatio) {
-      drawW = canvasW;
-      drawH = canvasW / imgRatio;
-      dx = 0;
-      dy = (canvasH - drawH) * 0.5;
-    } else {
-      drawH = canvasH;
-      drawW = canvasH * imgRatio;
-      dx = (canvasW - drawW) * 0.5;
-      dy = 0;
-    }
+    const cw = canvas.width;
+    const ch = canvas.height;
+    const sw = source.width || source.naturalWidth;
+    const sh = source.height || source.naturalHeight;
+    if (!sw || !sh || !cw || !ch) return;
 
-    ctx.fillStyle = "#07090C";
-    ctx.fillRect(0, 0, canvasW, canvasH);
-    ctx.drawImage(img, dx, dy, drawW, drawH);
-    if (frames[idx]) lastDrawnFrame = idx;
+    const scale = Math.max(cw / sw, ch / sh);
+    const dw = sw * scale;
+    const dh = sh * scale;
+    const dx = (cw - dw) * 0.5;
+    const dy = (ch - dh) * 0.5;
+
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(source, dx, dy, dw, dh);
+    lastDrawnIdx = clamped;
   }
 
-  function computeWalkProgress() {
-    if (!walkSection) return 0;
-    const rect = walkSection.getBoundingClientRect();
-    const scrollable = Math.max(1, walkSection.offsetHeight - window.innerHeight);
+  window.addEventListener("resize", resizeCanvas, { passive: true });
+  resizeCanvas();
+  loadAllFrames();
+
+  // =========================================================
+  // 3. LENIS ON FINE-POINTER DESKTOP ONLY + NATIVE MOBILE LERP
+  // =========================================================
+  const isFineDesktop =
+    window.matchMedia("(pointer: fine)").matches &&
+    !(("ontouchstart" in window) && window.innerWidth < 1024);
+
+  let lenis = null;
+  if (isFineDesktop && typeof window.Lenis === "function") {
+    lenis = new window.Lenis({
+      duration: 1.05,
+      smoothWheel: true,
+      smoothTouch: false,
+      touchMultiplier: 1
+    });
+  }
+
+  // Unified journey scroll state
+  const journeyEl = document.getElementById("journey");
+  const heroLayer = document.getElementById("hero-layer");
+  const walkHud = document.getElementById("walk-hud");
+  const walkCornerHud = document.getElementById("walk-corner-hud");
+  const walkCaption = document.getElementById("walk-caption");
+  const walkProgressFill = document.getElementById("walk-progress-fill");
+  const walkProgressBar = walkProgressFill.parentElement;
+  const chapterBtns = Array.from(document.querySelectorAll(".walk-ch-btn"));
+
+  let currentFrame = 0;
+  let targetFrame = 0;
+  let lastCaptionIdx = -1;
+  let lastHudText = "";
+
+  // Subtle water ripple animation on hero mirror while hero is visible
+  const rippleTurb = document.getElementById("ripple-turb");
+  let ripplePhase = 0;
+
+  function computeJourneyProgress() {
+    const rect = journeyEl.getBoundingClientRect();
+    const scrollable = Math.max(1, journeyEl.offsetHeight - window.innerHeight);
     return Math.max(0, Math.min(1, -rect.top / scrollable));
   }
 
-  function updateWalkHUD(p) {
-    const meters = (p * MAX_METERS).toFixed(1) + " m";
-    if (distEl) distEl.textContent = meters;
-    if (progressFill) progressFill.style.width = (p * 100).toFixed(2) + "%";
+  function tick(time) {
+    if (lenis) lenis.raf(time);
 
-    const beat = p < 0.25 ? 0 : p < 0.54 ? 1 : p < 0.82 ? 2 : 3;
-    if (kickerEl) kickerEl.textContent = BEAT_KICKERS[beat];
+    const progress = computeJourneyProgress();
 
-    captions.forEach((el, i) => el.classList.toggle("is-active", i === beat));
-    chapterBtns.forEach((btn, i) => {
-      const active = i === beat;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", active ? "true" : "false");
-    });
+    // Seamless Hero -> Frame 0 transition:
+    // Hero fades out smoothly over progress 0.00 -> 0.14 while Frame 0 is already live underneath
+    const heroFade = Math.max(0, Math.min(1, 1 - progress / 0.13));
+    heroLayer.style.opacity = heroFade.toFixed(3);
+    heroLayer.style.transform = "translate3d(0," + (-26 * (1 - heroFade)).toFixed(1) + "px,0)";
+
+    if (rippleTurb && heroFade > 0.02) {
+      ripplePhase += 0.015;
+      const bfY = (0.05 + Math.sin(ripplePhase) * 0.008).toFixed(4);
+      rippleTurb.setAttribute("baseFrequency", "0.012 " + bfY);
+    }
+
+    // Walkthrough HUD fades in smoothly once hero lifts
+    const showHud = progress > 0.08 && progress < 0.995;
+    walkHud.classList.toggle("is-visible", showHud);
+
+    // Frame scrub starts gently right from scroll 0 so there's zero dead stall
+    targetFrame = progress * (TOTAL_FRAMES - 1);
+    currentFrame += (targetFrame - currentFrame) * 0.14;
+    if (Math.abs(targetFrame - currentFrame) < 0.02) {
+      currentFrame = targetFrame;
+    }
+
+    const rounded = Math.round(currentFrame);
+    drawFrame(rounded);
+
+    // Update minimal corner HUD & progress bar
+    const meters = (progress * 24.0).toFixed(1);
+    let chIdx = 0;
+    for (let i = CHAPTERS.length - 1; i >= 0; i--) {
+      if (progress >= CHAPTERS[i].start) {
+        chIdx = i;
+        break;
+      }
+    }
+    const ch = CHAPTERS[chIdx];
+    const hudText = ch.num + " · " + ch.label + " — " + meters + " m";
+    if (hudText !== lastHudText) {
+      walkCornerHud.textContent = hudText;
+      lastHudText = hudText;
+    }
+    if (chIdx !== lastCaptionIdx) {
+      walkCaption.textContent = ch.caption;
+      chapterBtns.forEach((btn, idx) => btn.classList.toggle("is-active", idx === chIdx));
+      lastCaptionIdx = chIdx;
+    }
+
+    const pct = Math.round(progress * 100);
+    walkProgressFill.style.width = pct + "%";
+    walkProgressBar.setAttribute("aria-valuenow", String(pct));
+
+    requestAnimationFrame(tick);
   }
 
-  // Chapter-jump buttons
+  requestAnimationFrame(tick);
+
+  // Desktop chapter-jump buttons
   chapterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (!walkSection) return;
-      const frac = parseFloat(btn.dataset.jump || "0");
-      const sectionTop = walkSection.getBoundingClientRect().top + window.scrollY;
-      const scrollable = Math.max(1, walkSection.offsetHeight - window.innerHeight);
-      smoothScrollToTarget(sectionTop + frac * scrollable);
+      const stop = Number(btn.dataset.stop || 0);
+      const ch = CHAPTERS[stop] || CHAPTERS[0];
+      const scrollable = Math.max(1, journeyEl.offsetHeight - window.innerHeight);
+      const destY = journeyEl.offsetTop + ch.target * scrollable;
+      if (lenis) {
+        lenis.scrollTo(destY, { duration: 1.0 });
+      } else {
+        window.scrollTo({ top: destY, behavior: "smooth" });
+      }
     });
   });
 
-  // Water ripple subtle animation (runs only while hero is visible)
-  const rippleTurb = document.getElementById("ripple-turbulence");
-  const heroSection = document.getElementById("overview");
+  // =========================================================
+  // 4. AUTO-ADAPTING FULL-WIDTH TOP NAVBAR (DARK <-> CREAM)
+  // =========================================================
+  const siteHeader = document.getElementById("site-header");
+  const themedSections = Array.from(document.querySelectorAll("[data-theme]"));
 
-  // Active nav pill tracking
-  const navLinks = Array.from(document.querySelectorAll(".pill-nav__link"));
-  const observedSections = ["overview", "walkthrough", "floors", "materials", "pricing", "visit"]
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
+  function updateNavbarTheme() {
+    const sy = window.scrollY;
+    siteHeader.classList.toggle("is-scrolled", sy > 36);
 
-  function updateActiveNav() {
-    const mid = window.innerHeight * 0.42;
-    let activeId = "overview";
-    for (const sec of observedSections) {
+    const probeY = (siteHeader.offsetHeight || 62) + 8;
+    let theme = "dark";
+    for (const sec of themedSections) {
       const r = sec.getBoundingClientRect();
-      if (r.top <= mid && r.bottom >= 80) {
-        activeId = sec.id;
+      if (r.top <= probeY && r.bottom > probeY) {
+        theme = sec.dataset.theme || "dark";
+        break;
       }
     }
-    const navTarget = activeId === "visit" ? "pricing" : activeId;
-    navLinks.forEach((a) => a.classList.toggle("is-active", a.dataset.section === navTarget));
+    siteHeader.classList.toggle("is-light", theme === "light");
   }
 
-  function rafLoop(time) {
-    if (lenis) lenis.raf(time);
+  window.addEventListener("scroll", updateNavbarTheme, { passive: true });
+  window.addEventListener("resize", updateNavbarTheme, { passive: true });
+  updateNavbarTheme();
 
-    targetProgress = computeWalkProgress();
-    // Snap quickly on large programmatic jumps, smooth lerp on normal scroll
-    const delta = targetProgress - smoothProgress;
-    smoothProgress = Math.abs(delta) > 0.22 ? targetProgress : smoothProgress + delta * 0.18;
-    currentFrameFloat = smoothProgress * (FRAME_COUNT - 1);
-
-    drawWalkthroughFrame(currentFrameFloat);
-    updateWalkHUD(smoothProgress);
-
-    if (rippleTurb && heroSection) {
-      const hr = heroSection.getBoundingClientRect();
-      if (hr.bottom > 0) {
-        const bfX = 0.011 + Math.sin(time * 0.0009) * 0.0025;
-        const bfY = 0.052 + Math.cos(time * 0.0012) * 0.008;
-        rippleTurb.setAttribute("baseFrequency", bfX.toFixed(4) + " " + bfY.toFixed(4));
-      }
-    }
-
-    requestAnimationFrame(rafLoop);
-  }
-
-  window.addEventListener("resize", resizeCanvas);
-  window.addEventListener("scroll", () => {
-    targetProgress = computeWalkProgress();
-    updateActiveNav();
-  }, { passive: true });
-
-  resizeCanvas();
-  requestAnimationFrame(rafLoop);
-
-  // ===========================
-  // 4. INTERACTIVE FLOOR PICKER
-  // ===========================
-  const towerBandsEl = document.getElementById("tower-bands");
+  // =========================================================
+  // 5. INTERACTIVE FLOOR PICKER (INSTANT 100% SYNC)
+  // =========================================================
   const floorPillsEl = document.getElementById("floor-pills");
-  const specLevelNum = document.getElementById("spec-level-num");
+  const towerBandsEl = document.getElementById("tower-bands");
+  const towerFloatTag = document.getElementById("tower-float-tag");
+  const towerFloatLvl = document.getElementById("tower-float-lvl");
+  const towerFloatPrice = document.getElementById("tower-float-price");
+
+  const specLevel = document.getElementById("spec-level");
   const specStatus = document.getElementById("spec-status");
   const specName = document.getElementById("spec-name");
   const specDesc = document.getElementById("spec-desc");
@@ -428,115 +433,138 @@
   const specPrice = document.getElementById("spec-price");
   const specEnquireBtn = document.getElementById("spec-enquire-btn");
 
-  let selectedLevel = "06";
+  let activeFloorIdx = 0;
+  const pillEls = [];
+  const bandEls = [];
 
-  function selectFloor(levelCode) {
-    const res = RESIDENCES.find((r) => r.level === levelCode) || RESIDENCES[1];
-    selectedLevel = res.level;
+  function selectFloor(idx) {
+    activeFloorIdx = idx;
+    const r = RESIDENCES[idx];
 
-    if (specLevelNum) specLevelNum.textContent = res.level;
-    if (specName) specName.textContent = res.name;
-    if (specDesc) specDesc.textContent = res.desc;
-    if (specCarpet) specCarpet.textContent = res.carpet;
-    if (specDeck) specDeck.textContent = res.deck;
-    if (specView) specView.textContent = res.view;
-    if (specConfig) specConfig.textContent = res.config;
-    if (specPrice) specPrice.textContent = res.price;
-
-    if (specStatus) {
-      specStatus.textContent = res.status;
-      specStatus.className = "status-badge status-badge--" + res.statusKey;
-    }
-
-    if (specEnquireBtn) {
-      const span = specEnquireBtn.querySelector("span");
-      if (span) span.textContent = "Inspect / Enquire for Level " + res.level;
-    }
-
-    document.querySelectorAll(".floor-band").forEach((b) => {
-      b.classList.toggle("is-active", b.dataset.level === res.level);
-      b.setAttribute("aria-pressed", b.dataset.level === res.level ? "true" : "false");
+    pillEls.forEach((el, i) => {
+      const active = i === idx;
+      el.classList.toggle("is-active", active);
+      el.setAttribute("aria-selected", active ? "true" : "false");
     });
 
-    document.querySelectorAll(".floor-pill").forEach((p) => {
-      p.classList.toggle("is-active", p.dataset.level === res.level);
-      p.setAttribute("aria-selected", p.dataset.level === res.level ? "true" : "false");
+    bandEls.forEach((el, i) => {
+      el.classList.toggle("is-active", i === idx);
     });
+
+    // Instantaneous sync on floating tower tag
+    towerFloatTag.style.top = (r.topPct + 1.0) + "%";
+    towerFloatLvl.textContent = "L" + r.level;
+    towerFloatPrice.textContent = r.price;
+
+    // Instantaneous sync on Residence Details panel
+    specLevel.textContent = "LEVEL " + r.level;
+    specStatus.textContent = r.status;
+    specStatus.classList.toggle("is-reserved", r.statusKey === "reserved");
+    specName.textContent = r.name;
+    specDesc.textContent = r.desc;
+    specCarpet.textContent = r.carpet;
+    specDeck.textContent = r.deck;
+    specView.textContent = r.view;
+    specConfig.textContent = r.config;
+    specPrice.textContent = r.price;
   }
 
-  if (towerBandsEl && floorPillsEl) {
-    RESIDENCES.forEach((res) => {
-      const band = document.createElement("button");
-      band.type = "button";
-      band.className = "floor-band";
-      band.dataset.level = res.level;
-      band.style.top = res.topPct + "%";
-      band.style.height = res.heightPct + "%";
-      band.setAttribute("aria-label", "Select Level " + res.level + " — " + res.name + " (" + res.price + ")");
-      band.innerHTML = '<span class="floor-band__tag">L' + res.level + " · " + res.price + "</span>";
-      band.addEventListener("mouseenter", () => selectFloor(res.level));
-      band.addEventListener("click", () => selectFloor(res.level));
-      towerBandsEl.appendChild(band);
-
-      const pill = document.createElement("button");
-      pill.type = "button";
-      pill.className = "floor-pill";
-      pill.dataset.level = res.level;
-      pill.setAttribute("role", "tab");
-      pill.textContent = "L" + res.level;
-      pill.addEventListener("click", () => selectFloor(res.level));
-      floorPillsEl.appendChild(pill);
+  RESIDENCES.forEach((r, idx) => {
+    // Single-row L07-L01 button
+    const pill = document.createElement("button");
+    pill.type = "button";
+    pill.className = "floor-pill num";
+    pill.setAttribute("role", "tab");
+    pill.textContent = "L" + r.level;
+    pill.addEventListener("click", () => selectFloor(idx));
+    pill.addEventListener("mouseenter", () => {
+      if (isFineDesktop) selectFloor(idx);
     });
-  }
+    floorPillsEl.appendChild(pill);
+    pillEls.push(pill);
 
-  selectFloor("06");
+    // Interactive tower band
+    const band = document.createElement("button");
+    band.type = "button";
+    band.className = "tower-band";
+    band.style.top = r.topPct + "%";
+    band.style.height = r.heightPct + "%";
+    band.setAttribute("aria-label", "Level " + r.level + " " + r.name + " " + r.price);
+    band.addEventListener("click", () => selectFloor(idx));
+    band.addEventListener("mouseenter", () => {
+      if (isFineDesktop) selectFloor(idx);
+    });
+    towerBandsEl.appendChild(band);
+    bandEls.push(band);
+  });
 
-  // ===========================
-  // 5. ANIMATED SVG ARCHITECTURAL PLAN
-  // ===========================
-  const walkPathActive = document.getElementById("walk-path-active");
-  const planMarker = document.getElementById("plan-marker");
+  selectFloor(0);
+
+  // =========================================================
+  // 6. MIRANTE-STYLE EDITORIAL PRICING TABLE
+  // =========================================================
+  const pricingTbody = document.getElementById("pricing-tbody");
+  const drawerResidence = document.getElementById("drawer-residence");
+
+  RESIDENCES.forEach((r, idx) => {
+    // Populate booking drawer select
+    const opt = document.createElement("option");
+    opt.value = "Level " + r.level + " — " + r.name + " (" + r.price + ")";
+    opt.textContent = "L" + r.level + " · " + r.name + " · " + r.price;
+    drawerResidence.appendChild(opt);
+
+    const tr = document.createElement("tr");
+    tr.innerHTML =
+      '<td class="td-lvl pt-lvl num">L' + r.level + "</td>" +
+      '<td class="td-name"><span class="pt-lvl-inline num">L' + r.level + '</span><span class="pt-name">' + r.name + "</span></td>" +
+      '<td class="td-area pt-area num">' + r.carpet + " / " + r.deck + "</td>" +
+      '<td class="td-price pt-price num">' + r.price + "</td>" +
+      '<td class="td-right"><div class="pt-status-wrap">' +
+        '<span class="pt-status' + (r.statusKey === "last" ? " is-last" : "") + '">' + r.status + "</span>" +
+        '<button type="button" class="pt-enquire" data-idx="' + idx + '">Enquire →</button>' +
+      "</div></td>";
+    pricingTbody.appendChild(tr);
+  });
+
+  pricingTbody.addEventListener("click", (e) => {
+    const btn = e.target.closest(".pt-enquire");
+    if (!btn) return;
+    const idx = Number(btn.dataset.idx || 0);
+    selectFloor(idx);
+    openDrawer(idx);
+  });
+
+  specEnquireBtn.addEventListener("click", () => openDrawer(activeFloorIdx));
+
+  // =========================================================
+  // 7. ANIMATED 24M SVG FLOORPLAN WALKTHROUGH
+  // =========================================================
+  const planPath = document.getElementById("plan-path-active");
+  const planDot = document.getElementById("plan-dot-group");
   const planMeter = document.getElementById("plan-meter");
-  const planRoom = document.getElementById("plan-room");
-  const planRange = document.getElementById("plan-range");
   const planReplayBtn = document.getElementById("plan-replay-btn");
-  const planBlock = document.getElementById("floorplan");
+  const planSection = document.getElementById("floorplan");
 
-  let pathLen = 640;
+  const pathLen = planPath.getTotalLength();
+  planPath.style.strokeDasharray = String(pathLen);
+  planPath.style.strokeDashoffset = String(pathLen);
+
   let planAnimId = null;
-  let planHasPlayed = false;
 
-  function setPlanProgress(p) {
-    const clamped = Math.max(0, Math.min(1, p));
-    if (walkPathActive) {
-      pathLen = walkPathActive.getTotalLength();
-      walkPathActive.style.strokeDasharray = String(pathLen);
-      walkPathActive.style.strokeDashoffset = String(pathLen * (1 - clamped));
-      const pt = walkPathActive.getPointAtLength(pathLen * clamped);
-      if (planMarker) {
-        planMarker.setAttribute("transform", "translate(" + pt.x.toFixed(1) + ", " + pt.y.toFixed(1) + ")");
-      }
-    }
-    if (planMeter) planMeter.textContent = (clamped * MAX_METERS).toFixed(1) + " m";
-    if (planRoom) {
-      planRoom.textContent =
-        clamped < 0.25 ? "Infinity Arrival Court" :
-        clamped < 0.45 ? "Deccan Basalt Threshold" :
-        clamped < 0.78 ? "Double-Height Living Pavilion" :
-        "Cantilevered Sea Terrace";
-    }
-    if (planRange) planRange.value = String(Math.round(clamped * 100));
-  }
-
-  function playPlanWalk() {
+  function runPlanAnimation() {
     if (planAnimId) cancelAnimationFrame(planAnimId);
-    const start = performance.now();
     const duration = 3200;
+    const start = performance.now();
+
     function step(now) {
       const t = Math.min(1, (now - start) / duration);
-      // Smooth easeInOutCubic
-      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      setPlanProgress(eased);
+      // Cubic ease-in-out
+      const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const dist = ease * pathLen;
+      planPath.style.strokeDashoffset = String(pathLen - dist);
+      const pt = planPath.getPointAtLength(dist);
+      planDot.setAttribute("transform", "translate(" + pt.x.toFixed(1) + "," + pt.y.toFixed(1) + ")");
+      planMeter.textContent = (ease * 24.0).toFixed(1) + " m / 24.0 m";
       if (t < 1) {
         planAnimId = requestAnimationFrame(step);
       } else {
@@ -546,256 +574,176 @@
     planAnimId = requestAnimationFrame(step);
   }
 
-  setPlanProgress(0.62);
-
-  if (planReplayBtn) {
-    planReplayBtn.addEventListener("click", playPlanWalk);
-  }
-  if (planRange) {
-    planRange.addEventListener("input", () => {
-      if (planAnimId) cancelAnimationFrame(planAnimId);
-      setPlanProgress(Number(planRange.value) / 100);
-    });
-  }
-
-  if (planBlock && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting && !planHasPlayed) {
-        planHasPlayed = true;
-        playPlanWalk();
-      }
-    }, { threshold: 0.35 });
-    io.observe(planBlock);
+  let planPlayedOnce = false;
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && !planPlayedOnce) {
+          planPlayedOnce = true;
+          runPlanAnimation();
+        }
+      },
+      { threshold: 0.35 }
+    );
+    io.observe(planSection);
+  } else {
+    runPlanAnimation();
   }
 
-  // ===========================
-  // 6. PRICING TABLE + RESIDENCE SELECTS
-  // ===========================
-  const pricingTbody = document.getElementById("pricing-tbody");
-  const calResidence = document.getElementById("cal-residence");
-  const drawerResidence = document.getElementById("drawer-residence");
+  planReplayBtn.addEventListener("click", runPlanAnimation);
 
-  RESIDENCES.forEach((res) => {
-    const label = "Level " + res.level + " · " + res.name + " (" + res.price + ")";
-    if (calResidence) {
-      const opt = document.createElement("option");
-      opt.value = res.level;
-      opt.textContent = label;
-      if (res.level === "06") opt.selected = true;
-      calResidence.appendChild(opt);
-    }
-    if (drawerResidence) {
-      const opt = document.createElement("option");
-      opt.value = res.level;
-      opt.textContent = label;
-      if (res.level === "06") opt.selected = true;
-      drawerResidence.appendChild(opt);
-    }
-
-    if (pricingTbody) {
-      const tr = document.createElement("tr");
-      tr.innerHTML =
-        '<td class="tabular-nums"><strong>L' + res.level + "</strong></td>" +
-        "<td>" + res.name + "</td>" +
-        '<td class="tabular-nums">' + res.carpet + " + " + res.deck + "</td>" +
-        "<td>" + res.view + "</td>" +
-        '<td class="price-cell tabular-nums">' + res.price + "</td>" +
-        '<td><span class="table-status table-status--' + res.statusKey + '">' + res.status + "</span></td>" +
-        '<td class="col-action"><button type="button" class="table-enquire-btn" data-enquire-level="' + res.level + '">Enquire ➔</button></td>';
-      pricingTbody.appendChild(tr);
-    }
-  });
-
-  // ===========================
-  // 7. EMBEDDED SITE-VISIT CALENDAR
-  // ===========================
-  const MONTHS = [
-    { year: 2026, month: 11, label: "December 2026", days: 31, firstMonOffset: 1, minDay: 29 },
-    { year: 2027, month: 0,  label: "January 2027",  days: 31, firstMonOffset: 4, minDay: 1 },
-    { year: 2027, month: 1,  label: "February 2027", days: 28, firstMonOffset: 0, minDay: 1 }
-  ];
-
+  // =========================================================
+  // 8. EMBEDDED SITE-VISIT CALENDAR + WHATSAPP DRAWER
+  // =========================================================
   const calMonthLabel = document.getElementById("cal-month-label");
   const calGrid = document.getElementById("cal-grid");
   const calPrev = document.getElementById("cal-prev");
   const calNext = document.getElementById("cal-next");
   const calSlots = Array.from(document.querySelectorAll(".slot-btn"));
-  const calName = document.getElementById("cal-name");
-  const calSummaryLine = document.getElementById("cal-summary-line");
+  const calSummary = document.getElementById("cal-summary");
   const calWhatsappBtn = document.getElementById("cal-whatsapp-btn");
-  const calFeedback = document.getElementById("cal-feedback");
 
-  let monthIdx = 1; // January 2027
-  let selectedDate = { year: 2027, month: 0, day: 9 };
-  let selectedSlot = "4:30 PM · Golden Hour";
+  const MONTHS = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"
+  ];
 
-  function formatDateHuman(d) {
-    const dt = new Date(d.year, d.month, d.day);
-    return dt.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  // Start on January 2027 (next upcoming viewing month)
+  let viewYear = 2027;
+  let viewMonth = 0;
+  let selectedDate = new Date(2027, 0, 9);
+  let selectedSlot = "05:45 PM · Twilight Dusk";
+
+  function formatDate(d) {
+    return d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear();
   }
 
-  function buildWhatsAppUrl(dateText, slotText, levelCode, guestName) {
-    const res = RESIDENCES.find((r) => r.level === levelCode) || RESIDENCES[1];
-    const who = guestName && guestName.trim() ? "My name is " + guestName.trim() + ". " : "";
-    const msg =
-      "Hello Kavara Cliff Concierge, " + who +
-      "I would like to schedule a private Alibaug site visit on " + dateText +
-      " (" + slotText + ") to inspect Level " + res.level + " — " + res.name + " (" + res.price + ").";
-    return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
-  }
-
-  function updateCalendarSummary() {
-    const levelCode = calResidence ? calResidence.value : selectedLevel;
-    const dateStr = formatDateHuman(selectedDate);
-    if (calSummaryLine) {
-      calSummaryLine.textContent = dateStr + " · " + selectedSlot + " · Level " + levelCode;
-    }
-    if (calWhatsappBtn) {
-      calWhatsappBtn.href = buildWhatsAppUrl(dateStr, selectedSlot, levelCode, calName ? calName.value : "");
-    }
+  function updateCalSummary() {
+    const text = formatDate(selectedDate) + " · " + selectedSlot;
+    calSummary.textContent = "Selected: " + text;
+    document.getElementById("drawer-when").value = text;
   }
 
   function renderCalendar() {
-    if (!calGrid) return;
-    const m = MONTHS[monthIdx];
-    if (calMonthLabel) calMonthLabel.textContent = m.label;
+    calMonthLabel.textContent = MONTHS[viewMonth] + " " + viewYear;
     calGrid.innerHTML = "";
 
-    for (let i = 0; i < m.firstMonOffset; i++) {
-      const empty = document.createElement("button");
-      empty.type = "button";
-      empty.className = "cal-day is-empty";
-      empty.disabled = true;
-      empty.setAttribute("aria-hidden", "true");
-      calGrid.appendChild(empty);
+    const firstDay = new Date(viewYear, viewMonth, 1);
+    const startOffset = (firstDay.getDay() + 6) % 7; // Monday = 0
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    const minDate = new Date(2026, 11, 29);
+
+    for (let i = 0; i < startOffset; i++) {
+      const blank = document.createElement("span");
+      calGrid.appendChild(blank);
     }
 
-    for (let day = 1; day <= m.days; day++) {
+    for (let day = 1; day <= daysInMonth; day++) {
+      const dateObj = new Date(viewYear, viewMonth, day);
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "cal-day";
+      btn.className = "cal-day num";
       btn.textContent = String(day);
-      const isPast = day < m.minDay;
-      if (isPast) btn.disabled = true;
 
-      const isSel =
-        selectedDate.year === m.year &&
-        selectedDate.month === m.month &&
-        selectedDate.day === day;
-      if (isSel) btn.classList.add("is-selected");
+      if (dateObj < minDate) {
+        btn.disabled = true;
+      } else {
+        const isSel =
+          selectedDate &&
+          selectedDate.getFullYear() === viewYear &&
+          selectedDate.getMonth() === viewMonth &&
+          selectedDate.getDate() === day;
+        if (isSel) btn.classList.add("is-selected");
 
-      btn.setAttribute("aria-label", day + " " + m.label);
-      btn.addEventListener("click", () => {
-        selectedDate = { year: m.year, month: m.month, day };
-        renderCalendar();
-        updateCalendarSummary();
-        if (calFeedback) calFeedback.textContent = "Viewing date updated to " + formatDateHuman(selectedDate) + ".";
-      });
+        btn.addEventListener("click", () => {
+          selectedDate = dateObj;
+          renderCalendar();
+          updateCalSummary();
+        });
+      }
       calGrid.appendChild(btn);
     }
   }
 
-  if (calPrev) {
-    calPrev.addEventListener("click", () => {
-      monthIdx = Math.max(0, monthIdx - 1);
-      renderCalendar();
-    });
-  }
-  if (calNext) {
-    calNext.addEventListener("click", () => {
-      monthIdx = Math.min(MONTHS.length - 1, monthIdx + 1);
-      renderCalendar();
-    });
-  }
+  calPrev.addEventListener("click", () => {
+    if (viewYear === 2026 && viewMonth === 11) return;
+    viewMonth--;
+    if (viewMonth < 0) {
+      viewMonth = 11;
+      viewYear--;
+    }
+    renderCalendar();
+  });
+
+  calNext.addEventListener("click", () => {
+    viewMonth++;
+    if (viewMonth > 11) {
+      viewMonth = 0;
+      viewYear++;
+    }
+    renderCalendar();
+  });
 
   calSlots.forEach((btn) => {
     btn.addEventListener("click", () => {
-      selectedSlot = btn.dataset.slot || selectedSlot;
-      calSlots.forEach((b) => b.classList.toggle("is-selected", b === btn));
-      updateCalendarSummary();
+      calSlots.forEach((b) => b.classList.remove("is-selected"));
+      btn.classList.add("is-selected");
+      selectedSlot = btn.dataset.slot || btn.textContent;
+      updateCalSummary();
     });
   });
 
-  if (calResidence) calResidence.addEventListener("change", updateCalendarSummary);
-  if (calName) calName.addEventListener("input", updateCalendarSummary);
-
-  renderCalendar();
-  updateCalendarSummary();
-
-  // ===========================
-  // 8. SLIDE-OVER BOOKING DRAWER
-  // ===========================
-  const drawer = document.getElementById("booking-drawer");
-  const drawerDate = document.getElementById("drawer-date");
-  const drawerSlot = document.getElementById("drawer-slot");
-  const drawerName = document.getElementById("drawer-name");
-  const drawerWhatsappBtn = document.getElementById("drawer-whatsapp-btn");
-  const drawerJumpCal = document.getElementById("drawer-jump-cal");
-
-  function syncDrawerLink() {
-    if (!drawerWhatsappBtn) return;
-    const lvl = drawerResidence ? drawerResidence.value : selectedLevel;
-    const dt = drawerDate && drawerDate.value ? drawerDate.value : "2027-01-09";
-    const sl = drawerSlot ? drawerSlot.value : "4:30 PM · Golden Hour";
-    drawerWhatsappBtn.href = buildWhatsAppUrl(dt, sl, lvl, drawerName ? drawerName.value : "");
+  function launchWhatsApp(name, residenceText) {
+    const msg =
+      "Hello KAVARA Concierge, I would like to schedule a private viewing at KAVARA (Alibaug)." +
+      (name ? "\nName: " + name : "") +
+      "\nResidence: " + residenceText +
+      "\nPreferred Slot: " + formatDate(selectedDate) + " · " + selectedSlot;
+    const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+    window.open(url, "_blank", "noopener,noreferrer");
   }
 
-  function openDrawer(levelCode) {
-    if (levelCode && drawerResidence) drawerResidence.value = levelCode;
-    if (levelCode && calResidence) {
-      calResidence.value = levelCode;
-      updateCalendarSummary();
-    }
-    syncDrawerLink();
-    if (drawer) {
-      drawer.classList.add("is-open");
-      drawer.setAttribute("aria-hidden", "false");
-    }
+  calWhatsappBtn.addEventListener("click", () => {
+    const r = RESIDENCES[activeFloorIdx];
+    launchWhatsApp("", "Level " + r.level + " — " + r.name + " (" + r.price + ")");
+  });
+
+  renderCalendar();
+  updateCalSummary();
+
+  // Booking Drawer
+  const drawer = document.getElementById("booking-drawer");
+  const drawerBackdrop = document.getElementById("drawer-backdrop");
+  const openBookingBtn = document.getElementById("open-booking-btn");
+  const closeDrawerBtn = document.getElementById("close-drawer-btn");
+  const drawerForm = document.getElementById("drawer-form");
+  const drawerJumpCal = document.getElementById("drawer-jump-cal");
+
+  function openDrawer(floorIdx = activeFloorIdx) {
+    drawerResidence.selectedIndex = floorIdx;
+    updateCalSummary();
+    drawer.classList.add("is-open");
+    drawer.setAttribute("aria-hidden", "false");
   }
 
   function closeDrawer() {
-    if (drawer) {
-      drawer.classList.remove("is-open");
-      drawer.setAttribute("aria-hidden", "true");
-    }
+    drawer.classList.remove("is-open");
+    drawer.setAttribute("aria-hidden", "true");
   }
 
-  document.querySelectorAll('[data-open-drawer="true"]').forEach((el) => {
-    el.addEventListener("click", () => openDrawer(selectedLevel));
+  openBookingBtn.addEventListener("click", () => openDrawer(activeFloorIdx));
+  closeDrawerBtn.addEventListener("click", closeDrawer);
+  drawerBackdrop.addEventListener("click", closeDrawer);
+  drawerJumpCal.addEventListener("click", closeDrawer);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && drawer.classList.contains("is-open")) closeDrawer();
   });
 
-  document.querySelectorAll('[data-close-drawer="true"]').forEach((el) => {
-    el.addEventListener("click", closeDrawer);
+  drawerForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("drawer-name").value.trim();
+    launchWhatsApp(name, drawerResidence.value);
+    closeDrawer();
   });
-
-  if (specEnquireBtn) {
-    specEnquireBtn.addEventListener("click", () => openDrawer(selectedLevel));
-  }
-
-  document.addEventListener("click", (e) => {
-    const btn = e.target instanceof Element ? e.target.closest("[data-enquire-level]") : null;
-    if (btn) {
-      const lvl = btn.getAttribute("data-enquire-level");
-      openDrawer(lvl || selectedLevel);
-    }
-  });
-
-  if (drawerJumpCal) {
-    drawerJumpCal.addEventListener("click", () => {
-      closeDrawer();
-      const visitSec = document.getElementById("visit");
-      if (visitSec) smoothScrollToTarget(visitSec);
-    });
-  }
-
-  [drawerResidence, drawerDate, drawerSlot, drawerName].forEach((el) => {
-    if (el) el.addEventListener("input", syncDrawerLink);
-    if (el) el.addEventListener("change", syncDrawerLink);
-  });
-
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeDrawer();
-  });
-
-  syncDrawerLink();
 })();

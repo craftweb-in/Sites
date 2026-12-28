@@ -3,456 +3,292 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>KAVARA CLIFF — Coastal Basalt &amp; Teak Residences | Alibaug</title>
-  <meta name="description" content="Seven cantilevered Deccan basalt and Burma teak coastal residences perched above the Arabian Sea on the Kihim–Mandwa Ridge, Alibaug." />
-  <meta name="theme-color" content="#0B0E11" />
-
+  <title>KAVARA — Coastal Basalt &amp; Teak Residences | Alibaug</title>
+  <meta name="description" content="KAVARA — Seven full-floor coastal basalt and teak residences perched on the Kihim–Mandwa Ridge, Alibaug." />
+  <meta name="theme-color" content="#080A0E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23080A0E'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23C5A06D' font-family='Georgia,serif' font-size='36'%3EK%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <link rel="preload" as="image" href="assets/hero-wide.webp" media="(min-width: 769px)" />
-  <link rel="preload" as="image" href="assets/hero-portrait.webp" media="(max-width: 768px)" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
-<body class="is-loading">
-
-  <!-- SVG Filter for Water-Rippled Mirrored Hero Reflection -->
-  <svg class="svg-filters" aria-hidden="true" focusable="false">
+<body>
+  <!-- SVG filter for subtle water reflection ripple on hero title -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0" focusable="false">
     <defs>
-      <filter id="water-ripple" x="-8%" y="-12%" width="116%" height="130%">
-        <feTurbulence id="ripple-turbulence" type="fractalNoise" baseFrequency="0.012 0.055" numOctaves="2" seed="7" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" />
+      <filter id="water-ripple" x="-5%" y="-15%" width="110%" height="135%">
+        <feTurbulence id="ripple-turb" type="fractalNoise" baseFrequency="0.012 0.055" numOctaves="2" seed="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
       </filter>
     </defs>
   </svg>
 
-  <!-- REAL PROGRESS PRELOADER (0% -> 100%) -->
-  <div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Loading Kavara Cliff experience">
+  <!-- Real Progress Preloader (0% -> 100%) -->
+  <div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Loading KAVARA experience">
     <div class="preloader__inner">
-      <div class="preloader__emblem" aria-hidden="true">
-        <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
-          <rect x="4" y="10" width="40" height="4" fill="#D6B27C" />
-          <rect x="10" y="21" width="34" height="3.5" fill="#F4EFE6" opacity="0.85" />
-          <rect x="16" y="32" width="28" height="3" fill="#D6B27C" opacity="0.6" />
-        </svg>
+      <div class="preloader__brand">KAVARA</div>
+      <div class="preloader__loc">Kihim–Mandwa Ridge · Alibaug</div>
+      <div class="preloader__bar">
+        <div id="preloader-bar" class="preloader__bar-fill"></div>
       </div>
-      <div class="preloader__brand">KAVARA CLIFF</div>
-      <div class="preloader__sub">Kihim–Mandwa Ridge · Alibaug</div>
-      <div class="preloader__counter-row">
-        <div class="preloader__bar-track">
-          <div id="preloader-bar" class="preloader__bar-fill"></div>
-        </div>
-        <span id="preloader-pct" class="preloader__pct tabular-nums">0%</span>
-      </div>
+      <div id="preloader-pct" class="preloader__pct num">0%</div>
     </div>
   </div>
 
-  <!-- FIXED FLOATING TOP NAVIGATION BAR -->
+  <!-- Auto-Adapting Full-Width Top Navbar -->
   <header id="site-header" class="site-header">
     <div class="site-header__inner">
-      <a href="#overview" class="brand-lockup" aria-label="Kavara Cliff Overview">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
-            <rect x="2" y="5" width="24" height="2.6" fill="currentColor" />
-            <rect x="6" y="12.5" width="20" height="2.4" fill="#D6B27C" />
-            <rect x="10" y="20" width="16" height="2.2" fill="currentColor" opacity="0.7" />
-          </svg>
-        </span>
-        <span class="brand-text">
-          <span class="brand-name">KAVARA</span>
-          <span class="brand-loc">Alibaug</span>
-        </span>
-      </a>
-
-      <nav class="pill-nav" aria-label="Primary sections">
-        <a href="#overview" class="pill-nav__link is-active" data-section="overview">Overview</a>
-        <a href="#walkthrough" class="pill-nav__link" data-section="walkthrough">Walkthrough</a>
-        <a href="#floors" class="pill-nav__link" data-section="floors">Floors</a>
-        <a href="#materials" class="pill-nav__link" data-section="materials">Materials</a>
-        <a href="#pricing" class="pill-nav__link" data-section="pricing">Pricing</a>
+      <a href="#journey" class="brand-mark" aria-label="KAVARA Home">KAVARA</a>
+      <nav class="header-nav" aria-label="Primary sections">
+        <a href="#journey" class="header-nav__link">Walkthrough</a>
+        <a href="#floors" class="header-nav__link">Residences</a>
+        <a href="#materials" class="header-nav__link">Materials</a>
+        <a href="#floorplan" class="header-nav__link">Plan</a>
+        <a href="#pricing" class="header-nav__link">Pricing</a>
       </nav>
-
-      <button type="button" id="nav-book-btn" class="nav-cta" data-open-drawer="true">
-        <span>Book Visit</span>
-        <span class="nav-cta__arrow" aria-hidden="true">➔</span>
-      </button>
+      <button type="button" id="open-booking-btn" class="header-cta">Book Visit</button>
     </div>
   </header>
 
   <main id="main-content">
+    <!-- UNIFIED SEAMLESS HERO + SCROLL-DRIVEN WALKTHROUGH (ZERO GAP) -->
+    <section id="journey" class="journey" aria-label="KAVARA Architectural Hero and Walkthrough">
+      <div class="journey__sticky">
+        <canvas id="walk-canvas" class="journey__canvas" aria-label="Interactive coastal residence walkthrough"></canvas>
+        <div class="journey__scrim" aria-hidden="true"></div>
 
-    <!-- SCENE 1: ATMOSPHERIC FULL-BLEED HERO (100dvh) -->
-    <section id="overview" class="hero" aria-label="Kavara Cliff Hero">
-      <div class="hero__media" aria-hidden="true">
-        <picture>
-          <source media="(max-width: 768px) and (orientation: portrait)" srcset="assets/hero-portrait.webp" />
-          <img id="hero-img" src="assets/hero-wide.webp" alt="Kavara Cliff cantilevered basalt and teak coastal pavilion overlooking an infinity pool at twilight in Alibaug" class="hero__img" fetchpriority="high" />
-        </picture>
-        <div class="hero__vignette"></div>
-      </div>
+        <!-- Hero Layer (mounted directly over Frame 0, fades out seamlessly as walk begins) -->
+        <div id="hero-layer" class="hero-layer">
+          <div class="hero-layer__eyebrow">
+            <span>Alibaug</span>
+            <span class="hero-layer__sep">·</span>
+            <span class="num">18°38′N 72°52′E</span>
+            <span class="hero-layer__sep">·</span>
+            <span>Seven Full-Floor Residences</span>
+          </div>
 
-      <div class="hero__content">
-        <div class="hero__eyebrow">
-          <span class="hero__coords">18.6414° N, 72.8722° E</span>
-          <span class="dot">·</span>
-          <span>Kihim–Mandwa Ridge, Alibaug</span>
-        </div>
+          <div class="hero-layer__wordmark">
+            <h1 class="hero-title">
+              <span class="hero-title__line">KAVARA</span>
+            </h1>
+            <div class="hero-title hero-title--mirror" aria-hidden="true">
+              <span class="hero-title__line">KAVARA</span>
+            </div>
+          </div>
 
-        <div class="hero__title-stage">
-          <h1 class="hero__title">
-            <span class="hero__title-word">KAVARA</span>
-            <span class="hero__title-word hero__title-word--accent">CLIFF</span>
-          </h1>
-          <!-- Mirrored water-rippled reflection -->
-          <div class="hero__reflection" aria-hidden="true">
-            <span class="hero__title-word">KAVARA</span>
-            <span class="hero__title-word hero__title-word--accent">CLIFF</span>
+          <div class="hero-layer__footer">
+            <p class="hero-layer__promise">Monolithic Deccan basalt &amp; Burma teak perched above the Arabian Sea.</p>
+            <div class="hero-layer__cue">
+              <span>Scroll to enter</span>
+              <span class="hero-layer__cue-line" aria-hidden="true"></span>
+            </div>
           </div>
         </div>
 
-        <div class="hero__footer">
-          <p class="hero__promise">
-            Seven cantilevered Deccan basalt &amp; Burma teak residences suspended above the Arabian Sea.
-          </p>
-          <a href="#walkthrough" class="hero__scroll-cue" aria-label="Scroll to begin architectural walkthrough">
-            <span class="hero__scroll-label">Scroll to enter</span>
-            <span class="hero__scroll-meter tabular-nums">0.0 m</span>
-            <span class="hero__scroll-line" aria-hidden="true"></span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- SCENE 2: SCROLL-DRIVEN ARCHITECTURAL WALKTHROUGH (CANVAS + LENIS) -->
-    <section id="walkthrough" class="walkthrough" aria-label="Architectural Walkthrough">
-      <div class="walkthrough__sticky">
-        <canvas id="walkthrough-canvas" class="walkthrough__canvas" aria-label="Scroll-driven architectural walkthrough from infinity pool arrival to sea horizon"></canvas>
-        <div class="walkthrough__scrim" aria-hidden="true"></div>
-
-        <!-- Top-left subtle scene indicator & top-right live distance counter -->
-        <div class="walkthrough__hud-top">
-          <div class="walkthrough__tag">
-            <span class="walkthrough__pulse" aria-hidden="true"></span>
-            <span id="walk-chapter-kicker">01 / ARRIVAL</span>
+        <!-- Minimal Walkthrough HUD (ONE corner readout + minimal caption + razor-thin 2px progress line) -->
+        <div id="walk-hud" class="walk-hud" aria-hidden="true">
+          <div class="walk-hud__top">
+            <div id="walk-corner-hud" class="walk-hud__pill num">01 · Arrival — 0.0 m</div>
           </div>
-          <div class="walkthrough__distance">
-            <span class="walkthrough__distance-label">WALK DEPTH</span>
-            <span id="walk-distance" class="walkthrough__distance-val tabular-nums">0.0 m</span>
-          </div>
-        </div>
 
-        <!-- Timed Editorial Captions (fade cleanly per architectural beat) -->
-        <div class="walkthrough__caption-wrap">
-          <article class="walk-caption is-active" data-beat="0">
-            <h2 class="walk-caption__title">Across still basalt water.</h2>
-            <p class="walk-caption__body">A 28-metre black-stone reflection court quiets the approach before the cliff drops away.</p>
-          </article>
-          <article class="walk-caption" data-beat="1">
-            <h2 class="walk-caption__title">The threshold opens.</h2>
-            <p class="walk-caption__body">Double-height Deccan basalt piers and bronze-framed glass draw the sea breeze straight through.</p>
-          </article>
-          <article class="walk-caption" data-beat="2">
-            <h2 class="walk-caption__title">Teak, travertine, hearth.</h2>
-            <p class="walk-caption__body">Kiln-aged Burma teak soffits glow at 2700K above a column-free 64-foot coastal living pavilion.</p>
-          </article>
-          <article class="walk-caption" data-beat="3">
-            <h2 class="walk-caption__title">The Arabian Sea at dusk.</h2>
-            <p class="walk-caption__body">Step onto the cantilevered infinity deck—270° unobstructed horizon, 18 minutes from Mandwa Jetty.</p>
-          </article>
-        </div>
-
-        <!-- Bottom Compact Chapter-Jump Bar + Thin Progress Rail -->
-        <div class="walkthrough__hud-bottom">
-          <div class="walkthrough__progress-track" aria-hidden="true">
-            <div id="walk-progress-fill" class="walkthrough__progress-fill"></div>
+          <div class="walk-hud__bottom">
+            <p id="walk-caption" class="walk-hud__caption">Across still basalt water at dusk.</p>
+            <nav class="walk-hud__chapters" aria-label="Walkthrough chapters">
+              <button type="button" class="walk-ch-btn is-active" data-stop="0"><span class="num">01</span> Arrival</button>
+              <button type="button" class="walk-ch-btn" data-stop="1"><span class="num">02</span> Threshold</button>
+              <button type="button" class="walk-ch-btn" data-stop="2"><span class="num">03</span> Pavilion</button>
+              <button type="button" class="walk-ch-btn" data-stop="3"><span class="num">04</span> Horizon</button>
+            </nav>
           </div>
-          <div class="chapter-bar" role="tablist" aria-label="Walkthrough chapters">
-            <button type="button" class="chapter-bar__btn is-active" data-jump="0.02" role="tab" aria-selected="true">
-              <span class="chapter-bar__num tabular-nums">01</span>
-              <span class="chapter-bar__label">ARRIVAL</span>
-            </button>
-            <button type="button" class="chapter-bar__btn" data-jump="0.33" role="tab" aria-selected="false">
-              <span class="chapter-bar__num tabular-nums">02</span>
-              <span class="chapter-bar__label">THRESHOLD</span>
-            </button>
-            <button type="button" class="chapter-bar__btn" data-jump="0.64" role="tab" aria-selected="false">
-              <span class="chapter-bar__num tabular-nums">03</span>
-              <span class="chapter-bar__label">PAVILION</span>
-            </button>
-            <button type="button" class="chapter-bar__btn" data-jump="0.95" role="tab" aria-selected="false">
-              <span class="chapter-bar__num tabular-nums">04</span>
-              <span class="chapter-bar__label">HORIZON</span>
-            </button>
+
+          <div class="walk-hud__progress" role="progressbar" aria-label="Walkthrough progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="walk-progress-fill" class="walk-hud__progress-fill"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SCENE 3: INTERACTIVE FLOOR / RESIDENCE SELECTOR -->
-    <section id="floors" class="floors" aria-label="Interactive Floor Selector">
-      <div class="floors__container">
-        <div class="floors__intro">
-          <span class="section-kicker">RESIDENCE ELEVATION</span>
-          <h2 class="floors__heading">Pick your <em>level.</em></h2>
-          <p class="floors__lead">
-            One private residence per cantilevered floor plate. Hover or tap any illuminated level on the twilight elevation to inspect carpet area, sea orientation, and pricing.
-          </p>
-          <div class="floors__meta-list">
-            <div class="floors__meta-item">
-              <span class="floors__meta-val tabular-nums">07</span>
-              <span class="floors__meta-lbl">Private Floor Plates</span>
-            </div>
-            <div class="floors__meta-item">
-              <span class="floors__meta-val tabular-nums">12.5 ft</span>
-              <span class="floors__meta-lbl">Slab-to-Slab Height</span>
-            </div>
-            <div class="floors__meta-item">
-              <span class="floors__meta-val tabular-nums">270°</span>
-              <span class="floors__meta-lbl">Coastal Horizon</span>
-            </div>
-          </div>
-
-          <!-- Quick Level Pills (especially convenient on touch/mobile, >=44px tall) -->
-          <div class="floor-pills" id="floor-pills" role="tablist" aria-label="Select residence level"></div>
+    <!-- SECTION 3: INTERACTIVE FLOOR SELECTOR -->
+    <section id="floors" class="floors" data-theme="dark" aria-label="Interactive Floor Selector">
+      <div class="floors__inner">
+        <div class="floors__head">
+          <p class="eyebrow">Seven Full-Floor Plates</p>
+          <h2 class="section-heading section-heading--light">Pick your <em>level.</em></h2>
+          <p class="floors__sub">Tap any floor band on the elevation or select a level below to inspect carpet area, orientation, and published pricing.</p>
         </div>
 
-        <!-- Center: Photorealistic Tower Elevation + Glowing Interactive Floor Bands -->
+        <!-- Single-row 7-button level bar (L07 -> L01, never wraps!) -->
+        <div id="floor-pills" class="floor-pills" role="tablist" aria-label="Select residence level"></div>
+
         <div class="floors__stage">
+          <!-- Crisp edge-to-edge architectural tower elevation -->
           <div class="tower-frame">
-            <img src="assets/tower-elevation.webp" alt="Kavara Cliff 7-level coastal architectural elevation at twilight" class="tower-frame__img" loading="lazy" />
-            <div id="tower-bands" class="tower-bands" role="group" aria-label="Interactive tower floors">
-              <!-- Populated cleanly by app.js aligned to the 7 real floor plates -->
+            <img src="./assets/tower-elevation.webp" alt="KAVARA seven-level coastal tower architectural elevation" class="tower-frame__img" width="1152" height="864" loading="lazy" />
+            <div id="tower-bands" class="tower-bands" role="group" aria-label="Interactive tower floors"></div>
+            <div id="tower-float-tag" class="tower-float-tag" aria-live="polite">
+              <span id="tower-float-lvl" class="tower-float-tag__lvl num">L07</span>
+              <span class="tower-float-tag__dot">·</span>
+              <span id="tower-float-price" class="tower-float-tag__price num">₹28.50 Cr</span>
             </div>
           </div>
-          <p class="floors__hint">Tap or hover any illuminated level to inspect</p>
-        </div>
 
-        <!-- Right: Floating Obsidian & Gold Residence Spec Card -->
-        <aside class="spec-card" aria-live="polite" aria-label="Selected residence details">
-          <div class="spec-card__header">
-            <div>
-              <span class="spec-card__eyebrow">SELECTED RESIDENCE</span>
-              <div class="spec-card__level-row">
-                <span class="spec-card__level-prefix">Level</span>
-                <span id="spec-level-num" class="spec-card__level-num tabular-nums">06</span>
+          <!-- Instant-sync Residence Spec Panel -->
+          <aside class="floor-spec" aria-live="polite">
+            <div class="floor-spec__top">
+              <span id="spec-level" class="floor-spec__level num">LEVEL 07</span>
+              <span id="spec-status" class="floor-spec__status">Last Residence</span>
+            </div>
+            <h3 id="spec-name" class="floor-spec__name">The Crown Penthouse</h3>
+            <p id="spec-desc" class="floor-spec__desc">Top cantilevered sky residence with private basalt roof court, 14-ft double-height pavilion, and 270° sea panorama.</p>
+
+            <dl class="floor-spec__grid">
+              <div class="floor-spec__cell">
+                <dt>Carpet Area</dt>
+                <dd id="spec-carpet" class="num">5,420 sq.ft.</dd>
               </div>
-            </div>
-            <span id="spec-status" class="status-badge status-badge--available">Available</span>
-          </div>
+              <div class="floor-spec__cell">
+                <dt>Sea Deck</dt>
+                <dd id="spec-deck" class="num">1,680 sq.ft.</dd>
+              </div>
+              <div class="floor-spec__cell floor-spec__cell--wide">
+                <dt>Orientation &amp; View</dt>
+                <dd id="spec-view">270° Arabian Sea, Mandwa Bay &amp; Mumbai Skyline</dd>
+              </div>
+              <div class="floor-spec__cell floor-spec__cell--wide">
+                <dt>Configuration</dt>
+                <dd id="spec-config">4 Bed + Study · Private Lift · Infinity Pool</dd>
+              </div>
+            </dl>
 
-          <h3 id="spec-name" class="spec-card__name">Sky Horizon Residence</h3>
-          <p id="spec-desc" class="spec-card__desc">Full-floor coastal sanctuary with wrap-around basalt plunge deck and private lift vestibule.</p>
-
-          <dl class="spec-card__grid">
-            <div class="spec-card__row">
-              <dt>Carpet Area</dt>
-              <dd id="spec-carpet" class="tabular-nums">4,680 sq.ft.</dd>
+            <div class="floor-spec__foot">
+              <div>
+                <span class="floor-spec__price-label">Published Price</span>
+                <div id="spec-price" class="floor-spec__price num">₹28.50 Cr</div>
+              </div>
+              <button type="button" id="spec-enquire-btn" class="btn-primary">Inspect / Enquire</button>
             </div>
-            <div class="spec-card__row">
-              <dt>Cantilevered Deck</dt>
-              <dd id="spec-deck" class="tabular-nums">1,140 sq.ft.</dd>
-            </div>
-            <div class="spec-card__row">
-              <dt>Orientation</dt>
-              <dd id="spec-view">West Arabian Sea &amp; Sunset Ridge</dd>
-            </div>
-            <div class="spec-card__row">
-              <dt>Configuration</dt>
-              <dd id="spec-config">4 Bed · Private Lift · Plunge Pool</dd>
-            </div>
-            <div class="spec-card__row spec-card__row--price">
-              <dt>Indicative Price</dt>
-              <dd id="spec-price" class="tabular-nums">₹24.50 Cr</dd>
-            </div>
-          </dl>
-
-          <button type="button" id="spec-enquire-btn" class="btn-gold spec-card__cta">
-            <span>Inspect / Enquire for Level 06</span>
-            <span aria-hidden="true">➔</span>
-          </button>
-        </aside>
+          </aside>
+        </div>
       </div>
     </section>
 
-    <!-- SCENE 4: WARM LIMESTONE EDITORIAL MONOGRAPH (MATERIALS + SVG PLAN + PRICING) -->
-    <section id="materials" class="monograph" aria-label="Materiality, Architectural Plan, and Pricing">
+    <!-- SECTION 4: MIRANTE-STYLE FULL-BLEED MATERIALITY (CREAM THEME) -->
+    <section id="materials" class="materials" data-theme="light" aria-label="Materiality — Basalt and Teak">
+      <div class="materials__header">
+        <p class="eyebrow eyebrow--dark">Tactile Craft</p>
+        <h2 class="materials__display">
+          <span>BASALT</span>
+          <span class="materials__times" aria-hidden="true">×</span>
+          <span>TEAK</span>
+        </h2>
+        <p class="materials__lead">Two honest coastal materials chosen to weather the Konkan monsoon without paint, cladding gimmicks, or upkeep.</p>
+      </div>
 
-      <!-- 4A: TACTILE MATERIALITY (BASALT x TEAK) -->
-      <div class="mono-block materials-block">
-        <div class="mono-header">
-          <span class="mono-kicker">01 · MATERIAL HONESTY</span>
-          <h2 class="materials-split">
-            <span>BASALT</span>
-            <span class="materials-split__x" aria-hidden="true">×</span>
-            <span>TEAK</span>
-          </h2>
-          <p class="mono-lead">
-            Two elemental coastal materials chosen to weather salt air gracefully for a century—quarried within 90 kilometres and finished by hand.
-          </p>
+      <div class="materials__spread">
+        <figure class="material-plate">
+          <div class="material-plate__media">
+            <img src="./assets/mat-basalt.webp" alt="Hand-cleft Deccan basalt coastal stone macro texture" width="900" height="900" loading="lazy" />
+          </div>
+          <figcaption class="material-plate__cap">
+            <span class="material-plate__idx num">01 · DECCAN BASALT</span>
+            <p class="material-plate__text">Quarried along the Sahyadri escarpment and cleft by hand. Darkens into deep obsidian charcoal when wet with sea mist.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="material-plate">
+          <div class="material-plate__media">
+            <img src="./assets/mat-teak.webp" alt="Quarter-sawn reclaimed Burma teak fluted timber macro texture" width="900" height="900" loading="lazy" />
+          </div>
+          <figcaption class="material-plate__cap">
+            <span class="material-plate__idx num">02 · RECLAIMED BURMA TEAK</span>
+            <p class="material-plate__text">Quarter-sawn timber soffits, fluted acoustic louvers, and deep shaded overhangs that warm the evening twilight glow.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECTION 5: INTERACTIVE 24M SVG FLOORPLAN (CREAM THEME) -->
+    <section id="floorplan" class="plan-section" data-theme="light" aria-label="Architectural Floorplan Walkthrough">
+      <div class="plan-section__head">
+        <div>
+          <p class="eyebrow eyebrow--dark">Typical Full-Floor Plate</p>
+          <h2 class="section-heading section-heading--dark">The whole <em>plan.</em></h2>
         </div>
-
-        <div class="materials-grid">
-          <article class="material-card">
-            <div class="material-card__media">
-              <img src="assets/mat-basalt.webp" alt="Macro texture of hand-dressed Deccan Basalt volcanic stone" loading="lazy" />
-            </div>
-            <div class="material-card__body">
-              <div class="material-card__top">
-                <h3>Deccan Basalt</h3>
-                <span class="material-card__origin">Sahyadri Quarry · 68 km</span>
-              </div>
-              <p>Dense volcanic trap stone hand-chiseled for exterior monsoon piers and honed matte indoors for cool barefoot thermal mass.</p>
-              <div class="material-card__specs">
-                <span>Water Absorption &lt; 0.4%</span>
-                <span>40 mm Cladding</span>
-                <span>Salt-Spray Immune</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="material-card">
-            <div class="material-card__media">
-              <img src="assets/mat-teak.webp" alt="Macro texture of oiled aged Burma Smoked Teak vertical timber slats" loading="lazy" />
-            </div>
-            <div class="material-card__body">
-              <div class="material-card__top">
-                <h3>Burma Smoked Teak</h3>
-                <span class="material-card__origin">FSC Reclaimed · Marine Oiled</span>
-              </div>
-              <p>Kiln-seasoned heartwood milled into acoustic ceiling soffits and deep monsoon louvers with brushed bronze shadow reveals.</p>
-              <div class="material-card__specs">
-                <span>Natural Tectona Oil</span>
-                <span>2700K Cove Integration</span>
-                <span>Zero Warp Joinery</span>
-              </div>
-            </div>
-          </article>
+        <div class="plan-section__controls">
+          <span id="plan-meter" class="plan-meter num">0.0 m / 24.0 m</span>
+          <button type="button" id="plan-replay-btn" class="btn-outline-dark">Replay Walk</button>
         </div>
       </div>
 
-      <!-- 4B: ANIMATED SVG ARCHITECTURAL WALKTHROUGH PLAN -->
-      <div class="mono-block plan-block" id="floorplan">
-        <div class="plan-layout">
-          <div class="plan-copy">
-            <span class="mono-kicker">02 · SPATIAL SEQUENCE</span>
-            <h2 class="mono-title">The whole <em>plan.</em></h2>
-            <p class="mono-lead">
-              A single unobstructed 24-metre axis connects the arrival water court to the cliffside sea horizon—zero corridors, zero wasted threshold.
-            </p>
+      <div class="plan-canvas-wrap">
+        <svg id="plan-svg" class="plan-svg" viewBox="24 46 912 350" role="img" aria-label="24-metre architectural walkthrough floorplan from reflection pool to sea horizon">
+          <!-- Subtle grid lines -->
+          <g stroke="rgba(18,20,24,0.06)" stroke-width="1">
+            <line x1="80" y1="40" x2="80" y2="400" />
+            <line x1="240" y1="40" x2="240" y2="400" />
+            <line x1="400" y1="40" x2="400" y2="400" />
+            <line x1="560" y1="40" x2="560" y2="400" />
+            <line x1="720" y1="40" x2="720" y2="400" />
+            <line x1="880" y1="40" x2="880" y2="400" />
+          </g>
 
-            <div class="plan-telemetry">
-              <div class="plan-telemetry__readout">
-                <span class="plan-telemetry__label">ACTIVE POSITION</span>
-                <span id="plan-meter" class="plan-telemetry__value tabular-nums">0.0 m</span>
-              </div>
-              <div class="plan-telemetry__room">
-                <span class="plan-telemetry__label">SPACE</span>
-                <span id="plan-room" class="plan-telemetry__space">Infinity Arrival Court</span>
-              </div>
-            </div>
+          <!-- Zones -->
+          <rect x="36" y="76" width="184" height="288" fill="rgba(154,116,72,0.08)" stroke="#181B20" stroke-width="1.5" />
+          <rect x="220" y="56" width="130" height="328" fill="rgba(18,20,24,0.03)" stroke="#181B20" stroke-width="2" />
+          <rect x="350" y="56" width="330" height="328" fill="#FFFFFF" stroke="#181B20" stroke-width="2" />
+          <rect x="680" y="76" width="244" height="288" fill="rgba(154,116,72,0.06)" stroke="#181B20" stroke-width="1.5" stroke-dasharray="6 4" />
 
-            <div class="plan-controls">
-              <button type="button" id="plan-replay-btn" class="btn-ink">
-                <span>Replay 24m Walk</span>
-                <span aria-hidden="true">↻</span>
-              </button>
-              <label class="plan-scrubber">
-                <span class="sr-only">Scrub walkthrough plan distance</span>
-                <input type="range" id="plan-range" min="0" max="100" value="0" />
-              </label>
-            </div>
-          </div>
+          <!-- Architectural details: hearth, stair core, private lift, master suite partition -->
+          <rect x="468" y="198" width="96" height="44" fill="rgba(154,116,72,0.22)" stroke="#9A7448" stroke-width="1.5" />
+          <line x1="350" y1="138" x2="680" y2="138" stroke="rgba(18,20,24,0.22)" stroke-width="1" stroke-dasharray="4 4" />
+          <line x1="350" y1="302" x2="680" y2="302" stroke="rgba(18,20,24,0.22)" stroke-width="1" stroke-dasharray="4 4" />
+          <!-- Open frameless glass doors -->
+          <line x1="220" y1="186" x2="220" y2="254" stroke="#F7F3EC" stroke-width="4" />
+          <line x1="680" y1="176" x2="680" y2="264" stroke="#F7F3EC" stroke-width="4" />
 
-          <div class="plan-canvas-card">
-            <svg id="arch-plan-svg" viewBox="0 0 820 420" class="arch-plan-svg" role="img" aria-label="Architectural floorplan showing the 24 metre walkthrough path from Arrival Pool through Living Pavilion to Cliffside Horizon Terrace">
-              <!-- Subtle Architectural Grid -->
-              <g stroke="#141619" stroke-opacity="0.06" stroke-width="1">
-                <line x1="60" y1="40" x2="60" y2="380" />
-                <line x1="220" y1="40" x2="220" y2="380" />
-                <line x1="410" y1="40" x2="410" y2="380" />
-                <line x1="600" y1="40" x2="600" y2="380" />
-                <line x1="760" y1="40" x2="760" y2="380" />
-                <line x1="40" y1="110" x2="780" y2="110" />
-                <line x1="40" y1="210" x2="780" y2="210" />
-                <line x1="40" y1="310" x2="780" y2="310" />
-              </g>
+          <!-- Room Labels (crisp, large, readable on mobile) -->
+          <text x="128" y="114" text-anchor="middle" class="svg-zone-num">0.0 m</text>
+          <text x="128" y="138" text-anchor="middle" class="svg-zone-title">BASALT POOL</text>
+          <text x="128" y="344" text-anchor="middle" class="svg-zone-sub">ARRIVAL COURT</text>
 
-              <!-- Outer Structural Slab -->
-              <rect x="60" y="62" width="700" height="296" fill="#FAF7F2" stroke="#141619" stroke-width="2.2" />
+          <text x="285" y="114" text-anchor="middle" class="svg-zone-num">6.5 m</text>
+          <text x="285" y="138" text-anchor="middle" class="svg-zone-title">THRESHOLD</text>
+          <text x="285" y="344" text-anchor="middle" class="svg-zone-sub">PRIVATE LIFT</text>
 
-              <!-- Zone 1: Arrival Reflection Pool -->
-              <rect x="60" y="62" width="160" height="296" fill="#E8ECEF" fill-opacity="0.55" stroke="#141619" stroke-width="1.2" />
-              <line x1="140" y1="175" x2="220" y2="175" stroke="#141619" stroke-width="1" stroke-dasharray="4 4" />
-              <line x1="140" y1="245" x2="220" y2="245" stroke="#141619" stroke-width="1" stroke-dasharray="4 4" />
+          <text x="515" y="104" text-anchor="middle" class="svg-zone-sub">NORTH MASTER SUITE · TEAK LOUVERS</text>
+          <text x="515" y="172" text-anchor="middle" class="svg-zone-title">DOUBLE-HEIGHT PAVILION</text>
+          <text x="515" y="226" text-anchor="middle" class="svg-hearth-label">HEARTH</text>
+          <text x="515" y="344" text-anchor="middle" class="svg-zone-sub">LIBRARY &amp; MONSOON DINING</text>
 
-              <!-- Zone 2: Basalt Piers & Threshold -->
-              <rect x="220" y="62" width="18" height="106" fill="#141619" />
-              <rect x="220" y="252" width="18" height="106" fill="#141619" />
+          <text x="802" y="114" text-anchor="middle" class="svg-zone-num">24.0 m</text>
+          <text x="802" y="138" text-anchor="middle" class="svg-zone-title">SEA HORIZON</text>
+          <text x="802" y="344" text-anchor="middle" class="svg-zone-sub">WEST SUNSET DECK</text>
 
-              <!-- Zone 3: Double-Height Living Pavilion + Suites -->
-              <rect x="238" y="62" width="352" height="90" fill="none" stroke="#141619" stroke-width="1" stroke-opacity="0.45" />
-              <rect x="238" y="268" width="352" height="90" fill="none" stroke="#141619" stroke-width="1" stroke-opacity="0.45" />
-              <!-- Monolithic Basalt Hearth -->
-              <rect x="372" y="260" width="96" height="12" fill="#B5834B" />
-              <!-- Minimalist Lounge Furniture Outline -->
-              <rect x="348" y="168" width="128" height="62" rx="3" fill="none" stroke="#141619" stroke-width="1.1" stroke-opacity="0.4" />
-              <rect x="382" y="192" width="60" height="22" rx="2" fill="none" stroke="#141619" stroke-width="1" stroke-opacity="0.35" />
+          <!-- Walkthrough path (base dashed + animated active trace) -->
+          <path id="plan-path-bg" d="M 72 220 C 150 220, 195 220, 285 220 C 375 220, 420 264, 515 264 C 610 264, 650 220, 868 220" fill="none" stroke="rgba(18,20,24,0.18)" stroke-width="2" stroke-dasharray="6 6" />
+          <path id="plan-path-active" d="M 72 220 C 150 220, 195 220, 285 220 C 375 220, 420 264, 515 264 C 610 264, 650 220, 868 220" fill="none" stroke="#9A7448" stroke-width="3" stroke-linecap="round" />
 
-              <!-- Zone 4: Cliffside Infinity Terrace -->
-              <rect x="590" y="62" width="170" height="296" fill="#DDE6EC" fill-opacity="0.42" stroke="#141619" stroke-width="1.2" />
-              <line x1="590" y1="62" x2="590" y2="358" stroke="#141619" stroke-width="1.6" stroke-dasharray="6 4" />
+          <!-- Waypoint dots -->
+          <circle cx="72" cy="220" r="4.5" fill="#181B20" />
+          <circle cx="285" cy="220" r="4.5" fill="#181B20" />
+          <circle cx="515" cy="264" r="4.5" fill="#181B20" />
+          <circle cx="868" cy="220" r="4.5" fill="#181B20" />
 
-              <!-- Room Labels -->
-              <g font-family="Inter, sans-serif" font-size="10.5" fill="#68655E" letter-spacing="1.4" font-weight="500">
-                <text x="82" y="92">REFLECTION COURT</text>
-                <text x="262" y="92">PRIMARY SUITE</text>
-                <text x="262" y="338">GUEST SUITE &amp; HEARTH</text>
-                <text x="344" y="148" fill="#141619">LIVING PAVILION</text>
-                <text x="615" y="92">CLIFF INFINITY DECK</text>
-                <text x="615" y="340" fill="#B5834B">270° ARABIAN SEA ➔</text>
-              </g>
-
-              <!-- Dimension Line -->
-              <g stroke="#141619" stroke-opacity="0.45" stroke-width="1">
-                <line x1="60" y1="386" x2="760" y2="386" />
-                <line x1="60" y1="380" x2="60" y2="392" />
-                <line x1="760" y1="380" x2="760" y2="392" />
-              </g>
-              <text x="410" y="404" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#141619" letter-spacing="1.5">TOTAL CONTINUOUS AXIS · 24.0 METRES</text>
-
-              <!-- Static Faint Walk Path -->
-              <path id="walk-path-bg" d="M 96 210 C 170 210, 200 210, 255 210 C 330 210, 360 198, 430 198 C 510 198, 560 210, 718 210" fill="none" stroke="#B5834B" stroke-width="2" stroke-opacity="0.25" stroke-dasharray="5 5" />
-
-              <!-- Animated Drawn Walk Path -->
-              <path id="walk-path-active" d="M 96 210 C 170 210, 200 210, 255 210 C 330 210, 360 198, 430 198 C 510 198, 560 210, 718 210" fill="none" stroke="#B5834B" stroke-width="2.8" stroke-linecap="round" />
-
-              <!-- Key Stop Nodes -->
-              <g fill="#FAF7F2" stroke="#141619" stroke-width="1.6">
-                <circle cx="96" cy="210" r="4.5" />
-                <circle cx="255" cy="210" r="4.5" />
-                <circle cx="430" cy="198" r="4.5" />
-                <circle cx="718" cy="210" r="4.5" />
-              </g>
-
-              <!-- Glowing Animated Marker -->
-              <g id="plan-marker" transform="translate(96, 210)">
-                <circle r="13" fill="#B5834B" fill-opacity="0.22" />
-                <circle r="6.5" fill="#B5834B" stroke="#FAF7F2" stroke-width="2" />
-              </g>
-            </svg>
-          </div>
-        </div>
+          <!-- Animated glowing marker -->
+          <g id="plan-dot-group" transform="translate(72, 220)">
+            <circle r="13" fill="rgba(154,116,72,0.22)" />
+            <circle r="6" fill="#9A7448" stroke="#FFFFFF" stroke-width="2" />
+          </g>
+        </svg>
       </div>
+    </section>
 
-      <!-- 4C: TRANSPARENT RESIDENCE PRICING TABLE -->
-      <div class="mono-block pricing-block" id="pricing">
-        <div class="mono-header mono-header--left">
-          <span class="mono-kicker">03 · TRANSPARENT PRICING</span>
-          <h2 class="mono-title">Seven residences. <em>Published figures.</em></h2>
-          <p class="mono-lead">
-            Indicative all-inclusive residence pricing in Indian Rupees (Crore), excluding stamp duty &amp; GST. Handover scheduled Q4 2028.
-          </p>
+    <!-- SECTION 6: MIRANTE-STYLE TRANSPARENT EDITORIAL PRICING TABLE (CREAM THEME) -->
+    <section id="pricing" class="pricing-section" data-theme="light" aria-label="Transparent Residence Pricing">
+      <div class="pricing-section__inner">
+        <div class="pricing-section__head">
+          <p class="eyebrow eyebrow--dark">Transparent Ledger</p>
+          <h2 class="section-heading section-heading--dark">Seven residences. <em>Published figures.</em></h2>
         </div>
 
         <div class="pricing-table-wrap">
@@ -461,61 +297,38 @@
               <tr>
                 <th>Level</th>
                 <th>Residence</th>
-                <th>Carpet + Deck</th>
-                <th>Orientation</th>
-                <th>Indicative Price</th>
-                <th>Status</th>
-                <th class="col-action"><span class="sr-only">Action</span></th>
+                <th>Carpet / Deck</th>
+                <th>Price</th>
+                <th class="th-right">Status</th>
               </tr>
             </thead>
-            <tbody id="pricing-tbody">
-              <!-- Populated from single source of truth in app.js -->
-            </tbody>
+            <tbody id="pricing-tbody"></tbody>
           </table>
         </div>
+        <p class="pricing-note">Figures are all-inclusive indicative base values excluding statutory Maharashtra stamp duty &amp; registration.</p>
       </div>
-
     </section>
 
-    <!-- SCENE 5: EMBEDDED SITE-VISIT CALENDAR + INSTANT WHATSAPP BOOKING -->
-    <section id="visit" class="visit-section" aria-label="Schedule Private Site Visit">
-      <div class="visit-section__container">
+    <!-- SECTION 7: EMBEDDED SITE-VISIT CALENDAR & WHATSAPP BOOKING (DARK THEME) -->
+    <section id="visit" class="visit-section" data-theme="dark" aria-label="Schedule Private Site Visit">
+      <div class="visit-section__inner">
         <div class="visit-copy">
-          <span class="section-kicker">PRIVATE VIEWING · ALIBAUG</span>
-          <h2 class="visit-copy__title">Come and see the <em>light at dusk.</em></h2>
-          <p class="visit-copy__body">
-            Experience the Kihim–Mandwa cliff site and our finished basalt-and-teak mock-up pavilion in person. Private speedboat transfers from Gateway of India to Mandwa Jetty (18 minutes) arranged on request.
-          </p>
-
-          <div class="visit-details">
-            <div class="visit-detail">
-              <span class="visit-detail__label">SITE PAVILION</span>
-              <span class="visit-detail__val">Plot 14, Kihim–Mandwa Coastal Ridge, Alibaug, Maharashtra 402201</span>
-            </div>
-            <div class="visit-detail">
-              <span class="visit-detail__label">PRIVATE CONCIERGE</span>
-              <span class="visit-detail__val tabular-nums">+91 98200 41890 · Daily 10:00 AM – 7:00 PM IST</span>
-            </div>
-          </div>
-
-          <div class="visit-quick-links">
-            <a href="https://wa.me/919820041890?text=Hello%20Kavara%20Cliff%20Concierge%2C%20I%20would%20like%20to%20request%20the%20architectural%20dossier%20and%20schedule%20a%20private%20site%20visit%20in%20Alibaug." target="_blank" rel="noopener noreferrer" class="btn-outline-light">
-              <span>WhatsApp Concierge Directly</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+          <p class="eyebrow">Private Viewing · Mandwa Jetty Transfer</p>
+          <h2 class="section-heading section-heading--light">Come and see the <em>light at dusk.</em></h2>
+          <p class="visit-copy__desc">Fifteen minutes from Mandwa Jetty by private car. Select a date and twilight slot below to confirm your viewing directly on WhatsApp.</p>
+          <ul class="visit-facts">
+            <li><span class="visit-facts__label">Location</span><span>Kihim–Mandwa Ridge, Alibaug, MH</span></li>
+            <li><span class="visit-facts__label">Transfer</span><span class="num">15 min from Mandwa Ro-Ro / Speedboat</span></li>
+            <li><span class="visit-facts__label">Hours</span><span class="num">09:30 – 19:00 IST · By Appointment</span></li>
+          </ul>
         </div>
 
-        <!-- Embedded Interactive Calendar & Booking Card -->
-        <div class="calendar-card">
-          <div class="calendar-card__header">
-            <div>
-              <span class="calendar-card__eyebrow">SELECT VIEWING DATE</span>
-              <h3 id="cal-month-label" class="calendar-card__month">January 2027</h3>
-            </div>
-            <div class="cal-nav">
-              <button type="button" id="cal-prev" class="cal-nav__btn" aria-label="Previous month">‹</button>
-              <button type="button" id="cal-next" class="cal-nav__btn" aria-label="Next month">›</button>
+        <div class="calendar-panel">
+          <div class="cal-head">
+            <span id="cal-month-label" class="cal-head__month">January 2027</span>
+            <div class="cal-head__nav">
+              <button type="button" id="cal-prev" class="cal-nav-btn" aria-label="Previous month">‹</button>
+              <button type="button" id="cal-next" class="cal-nav-btn" aria-label="Next month">›</button>
             </div>
           </div>
 
@@ -525,122 +338,67 @@
           <div id="cal-grid" class="cal-grid" role="grid" aria-label="Available viewing dates"></div>
 
           <div class="cal-slots-wrap">
-            <span class="calendar-card__eyebrow">PREFERRED LIGHT SLOT (IST)</span>
+            <span class="cal-slots__label">Preferred Slot</span>
             <div id="cal-slots" class="cal-slots" role="radiogroup" aria-label="Viewing time slots">
-              <button type="button" class="slot-btn" data-slot="10:30 AM · Morning Light">10:30 AM · Morning</button>
-              <button type="button" class="slot-btn is-selected" data-slot="4:30 PM · Golden Hour">4:30 PM · Golden Hour</button>
-              <button type="button" class="slot-btn" data-slot="6:00 PM · Blue-Hour Dusk">6:00 PM · Blue Hour</button>
+              <button type="button" class="slot-btn" data-slot="10:30 AM · Morning Light">10:30 AM</button>
+              <button type="button" class="slot-btn" data-slot="03:30 PM · Afternoon Sea Breeze">03:30 PM</button>
+              <button type="button" class="slot-btn is-selected" data-slot="05:45 PM · Twilight Dusk">05:45 PM · Dusk</button>
             </div>
           </div>
 
-          <div class="cal-inputs">
-            <label class="field">
-              <span class="field__label">RESIDENCE OF INTEREST</span>
-              <select id="cal-residence" class="field__control"></select>
-            </label>
-            <label class="field">
-              <span class="field__label">YOUR NAME (OPTIONAL)</span>
-              <input type="text" id="cal-name" class="field__control" placeholder="e.g., Rohan Kulkarni" autocomplete="name" />
-            </label>
+          <div class="cal-confirm">
+            <div id="cal-summary" class="cal-summary num">Select a date to confirm your viewing.</div>
+            <button type="button" id="cal-whatsapp-btn" class="btn-primary btn-primary--full">Confirm Viewing on WhatsApp</button>
           </div>
-
-          <div class="cal-summary">
-            <div class="cal-summary__text">
-              <span class="cal-summary__kicker">BOOKING SUMMARY</span>
-              <strong id="cal-summary-line">Sat, 9 Jan 2027 · 4:30 PM · Golden Hour · Level 06</strong>
-            </div>
-            <a id="cal-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold cal-summary__cta">
-              <span>Confirm via WhatsApp</span>
-              <span aria-hidden="true">➔</span>
-            </a>
-          </div>
-          <p id="cal-feedback" class="cal-feedback" role="status" aria-live="polite"></p>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- FOOTER + RERA DEMO DISCLAIMER -->
-  <footer class="site-footer">
+  <footer class="site-footer" data-theme="dark">
     <div class="site-footer__inner">
       <div class="site-footer__top">
-        <div class="site-footer__brand">
-          <span class="site-footer__wordmark">KAVARA CLIFF</span>
-          <span class="site-footer__sub">Kihim–Mandwa Ridge · Alibaug, Maharashtra</span>
-        </div>
-        <div class="site-footer__links">
-          <a href="#overview">Overview</a>
-          <a href="#walkthrough">Walkthrough</a>
-          <a href="#floors">Floors</a>
-          <a href="#materials">Materials</a>
-          <a href="#pricing">Pricing</a>
-          <a href="#visit">Book Visit</a>
-        </div>
+        <div class="site-footer__brand">KAVARA</div>
+        <div class="site-footer__meta">Kihim–Mandwa Ridge · Alibaug, Maharashtra</div>
       </div>
       <div class="site-footer__legal">
-        <p>
-          <strong>Interactive Showcase Concept by CraftWeb Studio</strong> — Custom-built for Luxury Real Estate &amp; Architecture Brands. RERA registration and statutory disclosures are populated per live developer project. All renders, areas, and indicative ₹ Cr figures shown are architectural concept illustrations.
-        </p>
+        Interactive Showcase Concept by CraftWeb Studio — Custom-built for Real Estate &amp; Architecture Brands. All architectural renders, carpet areas, and indicative pricing are conceptual demonstration placeholders pending MahaRERA registration.
       </div>
     </div>
   </footer>
 
-  <!-- SLIDE-OVER VISIT BOOKING & WHATSAPP DRAWER -->
+  <!-- Instant Booking & WhatsApp Drawer -->
   <div id="booking-drawer" class="drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-    <div class="drawer__backdrop" data-close-drawer="true"></div>
+    <div id="drawer-backdrop" class="drawer__backdrop"></div>
     <div class="drawer__panel">
-      <div class="drawer__header">
+      <div class="drawer__head">
         <div>
-          <span class="drawer__eyebrow">PRIVATE CONCIERGE</span>
+          <p class="eyebrow">KAVARA · Alibaug</p>
           <h2 id="drawer-title" class="drawer__title">Reserve a Viewing</h2>
         </div>
-        <button type="button" class="drawer__close" data-close-drawer="true" aria-label="Close booking drawer">✕</button>
+        <button type="button" id="close-drawer-btn" class="drawer__close" aria-label="Close booking drawer">✕</button>
       </div>
 
-      <p class="drawer__intro">
-        Request the full architectural dossier or lock a private twilight visit at our Alibaug cliff pavilion.
-      </p>
-
-      <div class="drawer__form">
+      <form id="drawer-form" class="drawer__form">
         <label class="field">
-          <span class="field__label">SELECTED RESIDENCE</span>
-          <select id="drawer-residence" class="field__control"></select>
+          <span>Your Name</span>
+          <input type="text" id="drawer-name" name="name" placeholder="Aarav Mehta" autocomplete="name" required />
         </label>
         <label class="field">
-          <span class="field__label">PREFERRED DATE</span>
-          <input type="date" id="drawer-date" class="field__control" value="2027-01-09" />
+          <span>Residence of Interest</span>
+          <select id="drawer-residence" name="residence"></select>
         </label>
         <label class="field">
-          <span class="field__label">TIME SLOT</span>
-          <select id="drawer-slot" class="field__control">
-            <option value="10:30 AM · Morning Light">10:30 AM · Morning Light</option>
-            <option value="4:30 PM · Golden Hour" selected>4:30 PM · Golden Hour</option>
-            <option value="6:00 PM · Blue-Hour Dusk">6:00 PM · Blue-Hour Dusk</option>
-          </select>
+          <span>Preferred Date &amp; Time</span>
+          <input type="text" id="drawer-when" name="when" class="num" readonly />
         </label>
-        <label class="field">
-          <span class="field__label">YOUR NAME</span>
-          <input type="text" id="drawer-name" class="field__control" placeholder="e.g., Ananya Deshmukh" />
-        </label>
-
-        <a id="drawer-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold drawer__cta">
-          <span>Book Instantly on WhatsApp</span>
-          <span aria-hidden="true">➔</span>
-        </a>
-        <button type="button" id="drawer-jump-cal" class="btn-outline-light drawer__secondary">
-          <span>Open Full Interactive Calendar</span>
-        </button>
-      </div>
-
-      <p class="drawer__note">
-        Interactive Showcase Concept by CraftWeb Studio · Private speedboat transfer from Gateway of India available upon confirmation.
-      </p>
+        <button type="submit" class="btn-primary btn-primary--full">Open WhatsApp Concierge</button>
+        <a href="#visit" id="drawer-jump-cal" class="drawer__alt-link">Or pick a date on the calendar ↓</a>
+      </form>
     </div>
   </div>
 
-  <!-- Lenis Smooth Scroll (jsDelivr CDN) -->
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="./app.js" defer></script>
 </body>
 </html>
