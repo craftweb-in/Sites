@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Crect x='6' y='11' width='20' height='3' fill='%23c89b5e'/%3E%3Crect x='10' y='16' width='12' height='6' fill='%23f5f1e8' opacity='0.85'/%3E%3C/svg%3E" />
+  <title>SHILAA — Pawna Ridge | Monolithic Basalt Residences</title>
+  <meta name="description" content="Five cantilevered Deccan basalt and oiled Burma teak ridge residences overlooking Pawna Lake, Western Ghats (+840m)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- ACT 0: THE DOOR LAW — 2-LAYER MONOLITHIC PORTAL INTRO -->
+  <div id="portal-intro" class="portal-intro" aria-label="Loading SHILAA">
+    <div id="portal-void" class="portal-void">
+      <div class="portal-loader-ui">
+        <div class="portal-brand">SHILAA</div>
+        <div class="portal-coords">PAWNA RIDGE · +840 M</div>
+        <div id="portal-percent" class="portal-percent num">000%</div>
+        <div class="portal-bar-track">
+          <div id="portal-bar-fill" class="portal-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+    <img
+      id="portal-mask"
+      class="portal-mask"
+      src="./assets/portal-mask.webp"
+      alt=""
+      decoding="async"
+      fetchpriority="high"
+    />
+  </div>
+
+  <!-- FIXED AUTO-ADAPTING TOP NAVBAR -->
+  <header id="site-nav" class="site-nav" data-theme="dark">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand" data-scroll-to="#hero">SHILAA</a>
+
+      <nav class="nav-chapters" aria-label="Chapters">
+        <a href="#hero" class="nav-link is-active" data-section="hero" data-scroll-to="#hero">Arrival</a>
+        <a href="#glide" class="nav-link" data-section="glide" data-scroll-to="#glide">Glide</a>
+        <a href="#residences" class="nav-link" data-section="residences" data-scroll-to="#residences">Residences</a>
+        <a href="#craft" class="nav-link" data-section="craft" data-scroll-to="#craft">Craft</a>
+        <a href="#viewing" class="nav-link" data-section="viewing" data-scroll-to="#viewing">Viewing</a>
+      </nav>
+
+      <button id="nav-book-btn" class="nav-cta" type="button">
+        <span>Book Visit</span>
+        <span class="nav-cta-arrow" aria-hidden="true">➔</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ACT 1: FULL-BLEED 3D DEPTH HERO (100dvh) -->
+    <section id="hero" class="hero" data-nav-theme="dark">
+      <div class="hero-stage">
+        <!-- Backplate -->
+        <picture class="hero-bg-picture">
+          <source media="(max-width: 768px) and (orientation: portrait)" srcset="./assets/hero-mobile.webp" />
+          <img
+            id="hero-bg-img"
+            class="hero-bg-img"
+            src="./assets/hero-desktop.webp"
+            alt="SHILAA cantilevered black Deccan basalt cliffside villa overlooking misty Pawna Lake at twilight"
+            fetchpriority="high"
+          />
+        </picture>
+
+        <!-- Midground Monumental Typography (BEHIND cantilevered basalt roof!) -->
+        <div class="hero-wordmark-wrap" aria-hidden="true">
+          <h1 id="hero-wordmark" class="hero-wordmark">
+            <span class="wm-desktop">SHILAA</span>
+            <span class="wm-mobile">SHI<br />LAA</span>
+          </h1>
+        </div>
+
+        <!-- Foreground Architectural Cutout (SLICES IN FRONT OF WORDMARK + CASTS SHADOW) -->
+        <picture class="hero-fg-picture">
+          <source media="(max-width: 768px) and (orientation: portrait)" srcset="./assets/hero-fg-mobile.webp" />
+          <img
+            id="hero-fg-img"
+            class="hero-fg-img"
+            src="./assets/hero-fg-desktop.webp"
+            alt=""
+            aria-hidden="true"
+          />
+        </picture>
+
+        <!-- Live Three.js Atmospheric WebGL Canvas (Monsoon Mist, Golden Dust Motes & Horizon Caustics) -->
+        <canvas id="hero-webgl" class="hero-webgl" aria-hidden="true"></canvas>
+
+        <!-- Subtle Editorial Vignette & Bottom Telemetry -->
+        <div class="hero-vignette"></div>
+        <div class="hero-hud">
+          <div class="hero-meta">
+            <span class="hero-eyebrow num">18°40'N · 73°29'E — PAWNA RIDGE, +840 M</span>
+            <p class="hero-thesis">Five monolithic basalt &amp; Burma teak residences cantilevered above the Western Ghats mist.</p>
+          </div>
+          <div class="hero-scroll-cue">
+            <span class="scroll-cue-label">SCROLL TO ENTER</span>
+            <span class="scroll-cue-line"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 2: SCROLL-DRIVEN ARCHITECTURAL GLIDE (FIRST -> LAST FRAME CINEMA) -->
+    <section id="glide" class="glide" data-nav-theme="dark">
+      <div class="glide-sticky">
+        <canvas id="glide-canvas" class="glide-canvas"></canvas>
+        <div class="glide-vignette"></div>
+
+        <!-- Minimal Corner HUD (Zero backdrop-filter blur over canvas!) -->
+        <div class="glide-hud-top">
+          <div class="glide-index-pill">
+            <span id="glide-stop-num" class="num">01</span>
+            <span class="glide-sep">·</span>
+            <span id="glide-stop-title">THE CANTILEVER</span>
+            <span class="glide-sep">—</span>
+            <span id="glide-meter" class="num">00.0 M</span>
+          </div>
+        </div>
+
+        <!-- Minimal Choreographed Architectural Captions -->
+        <div class="glide-caption-wrap">
+          <p id="glide-caption" class="glide-caption">
+            A twelve-metre post-tensioned black basalt roof floats weightlessly over the cliff face.
+          </p>
+        </div>
+
+        <!-- Razor-Thin Brass Progress Hairline -->
+        <div class="glide-progress-track">
+          <div id="glide-progress-bar" class="glide-progress-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 3: INTERACTIVE MOMENT — LIGHT & RESIDENCES (WARM LIMESTONE LIGHT SECTION) -->
+    <section id="residences" class="residences" data-nav-theme="light">
+      <div class="res-container">
+        <div class="res-header">
+          <div class="res-header-left">
+            <span class="section-kicker num">03 · THE RIDGE COLLECTION</span>
+            <h2 class="res-headline">Five monoliths carved into <em>one</em> basalt spine.</h2>
+          </div>
+
+          <!-- Interactive Light-of-Day Atmosphere Toggle -->
+          <div class="light-toggle-wrap" role="group" aria-label="Lighting Atmosphere">
+            <span class="light-toggle-label">ATMOSPHERE</span>
+            <div class="light-toggle">
+              <button type="button" class="light-btn is-active" data-light="twilight" aria-pressed="true">Twilight</button>
+              <button type="button" class="light-btn" data-light="dawn" aria-pressed="false">Monsoon Dawn</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Asymmetric Stage + Live Spec Sheet -->
+        <div class="res-grid">
+          <div class="res-visual-col">
+            <div class="res-stage" id="res-stage">
+              <img
+                id="res-img-twilight"
+                class="res-stage-img is-visible"
+                src="./assets/hero-desktop.webp"
+                alt="SHILAA villa at blue-hour twilight"
+                loading="lazy"
+              />
+              <img
+                id="res-img-dawn"
+                class="res-stage-img"
+                src="./assets/dawn-desktop.webp"
+                alt="SHILAA villa at silver-gold monsoon dawn"
+                loading="lazy"
+              />
+
+              <!-- Live Synced Architectural Pin -->
+              <div id="res-pin" class="res-pin" style="left: 58%; top: 44%;">
+                <span class="res-pin-dot"></span>
+                <span class="res-pin-tag num" id="res-pin-tag">V01 · ₹28.50 Cr</span>
+              </div>
+
+              <div class="res-stage-caption num">
+                <span id="res-light-caption">BLUE-HOUR TWILIGHT · 18:45 IST</span>
+                <span id="res-elev-caption">+840 M RIDGE CREST</span>
+              </div>
+            </div>
+
+            <!-- Single Clean Row Selector (V01 - V05) -->
+            <div class="villa-selector" role="tablist" aria-label="Select Residence">
+              <button type="button" class="villa-btn is-active num" role="tab" aria-selected="true" data-villa="V01">V01</button>
+              <button type="button" class="villa-btn num" role="tab" aria-selected="false" data-villa="V02">V02</button>
+              <button type="button" class="villa-btn num" role="tab" aria-selected="false" data-villa="V03">V03</button>
+              <button type="button" class="villa-btn num" role="tab" aria-selected="false" data-villa="V04">V04</button>
+              <button type="button" class="villa-btn num" role="tab" aria-selected="false" data-villa="V05">V05</button>
+            </div>
+          </div>
+
+          <!-- Editorial Spec Ledger (Zero Generic Cards) -->
+          <div class="res-spec-col">
+            <div class="spec-top">
+              <span id="spec-code" class="spec-code num">RESIDENCE V01</span>
+              <span id="spec-status" class="spec-status">AVAILABLE</span>
+            </div>
+            <h3 id="spec-name" class="spec-name">The Crest Monolith</h3>
+            <p id="spec-desc" class="spec-desc">
+              Perched on the highest basalt spur with a 16-metre cantilevered black infinity pool, sunken monsoon courtyard, and 270° unbroken views over Pawna Lake.
+            </p>
+
+            <div class="spec-price-row">
+              <span class="spec-price-label">GUIDE PRICE</span>
+              <span id="spec-price" class="spec-price num">₹28.50 Cr</span>
+            </div>
+
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt>Built-Up Area</dt>
+                <dd id="spec-area" class="num">9,400 sq.ft.</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Private Ridge Plot</dt>
+                <dd id="spec-plot" class="num">1.45 Acres</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Elevation &amp; Aspect</dt>
+                <dd id="spec-elev" class="num">+840 m · West-Southwest</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Configuration</dt>
+                <dd id="spec-config">5 Suites · Pavilion · Wine Vault</dd>
+              </div>
+            </dl>
+
+            <button id="spec-enquire-btn" class="spec-enquire-btn" type="button">
+              <span>Enquire on Residence V01</span>
+              <span aria-hidden="true">➔</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ONE Ultra-Clean Editorial Pricing Ledger Table -->
+        <div class="ledger-wrap">
+          <div class="ledger-header">
+            <span class="section-kicker num">TRANSPARENT SCHEDULE</span>
+            <span class="ledger-note">All figures indicative · Ready-to-fit possession Q4 2027</span>
+          </div>
+          <div class="ledger-scroll">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Plot</th>
+                  <th>Residence</th>
+                  <th>Built-Up</th>
+                  <th>Land</th>
+                  <th>Guide Price</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="ledger-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4: CRAFT & CAST-SHADOW PARALLAX (TONIC DEPTH RULE) -->
+    <section id="craft" class="craft" data-nav-theme="dark">
+      <div class="craft-bg-wrap">
+        <img
+          class="craft-bg-img"
+          src="./assets/materials-macro.webp"
+          alt="Hand-dressed black Deccan basalt meeting oiled Burma teak louvers and recessed brass light"
+          loading="lazy"
+        />
+        <div class="craft-bg-overlay"></div>
+      </div>
+
+      <div class="craft-inner">
+        <div class="craft-header">
+          <span class="section-kicker num">04 · MATERIAL HONESTY</span>
+        </div>
+
+        <!-- Oversized Editorial Type WITH Sculptural Cutout Floating IN FRONT + Casting Real Shadow -->
+        <div class="craft-stage">
+          <h2 class="craft-giant-type" aria-label="Stone. Timber. Shadow.">
+            <span class="craft-line">STONE.</span>
+            <span class="craft-line craft-line-indent">TIMBER.</span>
+            <span class="craft-line">SHADOW.</span>
+          </h2>
+
+          <div id="craft-sculpt-wrap" class="craft-sculpt-wrap" aria-hidden="true">
+            <img
+              id="craft-sculpt-img"
+              class="craft-sculpt-img"
+              src="./assets/sculpt-cutout.webp"
+              alt=""
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <!-- Minimal Swiss-Editorial Architectural Notes (Zero Pills / Zero Rounded Cards) -->
+        <div class="craft-notes">
+          <div class="craft-note">
+            <span class="craft-note-num num">01</span>
+            <h3>Quarried Deccan Basalt</h3>
+            <p>Hand-split volcanic stone excavated directly from the Sahyadri ridge, weathering monsoon rain into deep matte obsidian.</p>
+          </div>
+          <div class="craft-note">
+            <span class="craft-note-num num">02</span>
+            <h3>Reclaimed Burma Teak</h3>
+            <p>Motorized vertical louvers and acoustic soffits finished in raw tung oil—filtering harsh west glare into warm amber stripes.</p>
+          </div>
+          <div class="craft-note">
+            <span class="craft-note-num num">03</span>
+            <h3>Recessed Burnished Brass</h3>
+            <p>Concealed 2700K shadow-gap illumination grazing every stone joint, eliminating visible fixtures after dusk.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 5: PRIVATE VIEWING FINALE -->
+    <section id="viewing" class="viewing" data-nav-theme="dark">
+      <div class="viewing-bg">
+        <img
+          src="./assets/interior-desktop.webp"
+          alt="Interior of the SHILAA glass pavilion overlooking Pawna Lake"
+          loading="lazy"
+        />
+        <div class="viewing-overlay"></div>
+      </div>
+
+      <div class="viewing-inner">
+        <div class="viewing-copy">
+          <span class="section-kicker num">05 · PRIVATE VIEWING</span>
+          <h2 class="viewing-headline">Experience the ridge at twilight.</h2>
+          <p class="viewing-sub">
+            Site visits are strictly by private appointment—by chauffeured transfer from Mumbai &amp; Pune or direct helipad arrival at Pawna Ridge.
+          </p>
+          <div class="viewing-distances num">
+            <div><strong>45 min</strong><span>from Pune (Expressway)</span></div>
+            <div><strong>110 min</strong><span>from South Mumbai</span></div>
+            <div><strong>22 min</strong><span>Heli-charter from Juhu</span></div>
+          </div>
+        </div>
+
+        <form id="inline-booking-form" class="viewing-form" novalidate>
+          <div class="form-row-head">
+            <span class="form-title">Reserve Private Walkthrough</span>
+            <span class="form-tag num">DIRECT WHATSAPP DESK</span>
+          </div>
+
+          <div class="field-group">
+            <label for="inline-villa">Residence of Interest</label>
+            <select id="inline-villa" name="villa">
+              <option value="V01 — The Crest Monolith (₹28.50 Cr)">V01 — The Crest Monolith (₹28.50 Cr)</option>
+              <option value="V02 — The Mist Cantilever (₹24.20 Cr)">V02 — The Mist Cantilever (₹24.20 Cr)</option>
+              <option value="V03 — The Teak Courtyard (₹19.80 Cr)">V03 — The Teak Courtyard (₹19.80 Cr)</option>
+              <option value="V04 — The Valley Pavilion (₹16.90 Cr)">V04 — The Valley Pavilion (₹16.90 Cr)</option>
+              <option value="V05 — The Basalt Sanctuary (₹14.80 Cr)">V05 — The Basalt Sanctuary (₹14.80 Cr)</option>
+            </select>
+          </div>
+
+          <div class="field-split">
+            <div class="field-group">
+              <label for="inline-date">Preferred Date</label>
+              <input id="inline-date" name="date" type="date" required />
+            </div>
+            <div class="field-group">
+              <label for="inline-slot">Time Slot</label>
+              <select id="inline-slot" name="slot">
+                <option value="Twilight Slot (17:00 IST)">Twilight (17:00 IST)</option>
+                <option value="Monsoon Dawn (07:30 IST)">Morning (07:30 IST)</option>
+                <option value="Midday Briefing (11:30 IST)">Midday (11:30 IST)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-split">
+            <div class="field-group">
+              <label for="inline-name">Full Name</label>
+              <input id="inline-name" name="name" type="text" placeholder="Aarav Deshmukh" required />
+            </div>
+            <div class="field-group">
+              <label for="inline-phone">Phone / WhatsApp</label>
+              <input id="inline-phone" name="phone" type="tel" placeholder="+91 98200 00000" required />
+            </div>
+          </div>
+
+          <button type="submit" class="form-submit-btn">
+            <span>Confirm via WhatsApp</span>
+            <span aria-hidden="true">➔</span>
+          </button>
+
+          <div id="inline-confirm" class="form-confirm" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">SHILAA</div>
+      <div class="footer-meta num">PAWNA RIDGE · LONAVALA–PUNE CORRIDOR · 18°40'N 73°29'E</div>
+      <div class="footer-disclaimer">Interactive Showcase Concept by CraftWeb Studio</div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OVER BOOK VISIT DRAWER -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="booking-drawer" class="booking-drawer" aria-hidden="true" aria-label="Book Private Visit">
+    <div class="drawer-head">
+      <div>
+        <span class="drawer-kicker num">SHILAA PRIVATE DESK</span>
+        <h2 class="drawer-title">Book Private Visit</h2>
+      </div>
+      <button id="drawer-close" class="drawer-close" type="button" aria-label="Close booking drawer">✕</button>
+    </div>
+
+    <form id="drawer-booking-form" class="drawer-form" novalidate>
+      <div class="field-group">
+        <label for="drawer-villa">Residence</label>
+        <select id="drawer-villa" name="villa">
+          <option value="V01 — The Crest Monolith (₹28.50 Cr)">V01 — The Crest Monolith (₹28.50 Cr)</option>
+          <option value="V02 — The Mist Cantilever (₹24.20 Cr)">V02 — The Mist Cantilever (₹24.20 Cr)</option>
+          <option value="V03 — The Teak Courtyard (₹19.80 Cr)">V03 — The Teak Courtyard (₹19.80 Cr)</option>
+          <option value="V04 — The Valley Pavilion (₹16.90 Cr)">V04 — The Valley Pavilion (₹16.90 Cr)</option>
+          <option value="V05 — The Basalt Sanctuary (₹14.80 Cr)">V05 — The Basalt Sanctuary (₹14.80 Cr)</option>
+        </select>
+      </div>
+
+      <div class="field-split">
+        <div class="field-group">
+          <label for="drawer-date">Date</label>
+          <input id="drawer-date" name="date" type="date" required />
+        </div>
+        <div class="field-group">
+          <label for="drawer-slot">Slot</label>
+          <select id="drawer-slot" name="slot">
+            <option value="Twilight Slot (17:00 IST)">Twilight (17:00 IST)</option>
+            <option value="Monsoon Dawn (07:30 IST)">Morning (07:30 IST)</option>
+            <option value="Midday Briefing (11:30 IST)">Midday (11:30 IST)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="drawer-name">Your Name</label>
+        <input id="drawer-name" name="name" type="text" placeholder="Rohan Kulkarni" required />
+      </div>
+
+      <div class="field-group">
+        <label for="drawer-phone">WhatsApp Number</label>
+        <input id="drawer-phone" name="phone" type="tel" placeholder="+91 98200 00000" required />
+      </div>
+
+      <button type="submit" class="form-submit-btn">
+        <span>Open WhatsApp Concierge</span>
+        <span aria-hidden="true">➔</span>
+      </button>
+
+      <div id="drawer-confirm" class="form-confirm" hidden></div>
+    </form>
+
+    <p class="drawer-footnote">Interactive Showcase Concept by CraftWeb Studio · Instant prefilled WhatsApp concierge link.</p>
+  </aside>
+
+  <!-- Libraries (jsDelivr CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
